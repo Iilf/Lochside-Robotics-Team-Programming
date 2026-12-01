@@ -31,9 +31,9 @@ they are. Copy the whole set; the files import each other. See [../SETUP.md](../
 | `util/` | `RobotTelemetry.java` | telemetry formatting |
 | `link/` | `LinkServer.java` | tiny HTTP server on port 8765, `java.net` only, started by every OpMode |
 | `link/` | `RemoteCommands.java` | thread-safe mailbox between the network threads and the OpMode thread |
-| `link/` | `RobotSnapshotBuilder.java` | builds the JSON state the client reads |
+| `link/` | `RobotSnapshotBuilder.java` | builds the JSON state a PC client reads |
 | `link/` | `JsonWriter.java` | minimal JSON string builder (no libraries) |
-| `link/` | `LinkLog.java` | the ring-buffer log the client shows |
+| `link/` | `LinkLog.java` | the ring-buffer log a PC client shows |
 
 ### Why all eight packages? Can I delete the "extra" ones?
 

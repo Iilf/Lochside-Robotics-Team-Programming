@@ -109,8 +109,7 @@ git remote add origin https://github.com/<user>/<repo>.git
 git push -u origin main
 ```
 
-Then send classmates the link to the repo. If you later want a one-click download for the Windows client,
-publish a release with `client/BiobuzzLink.exe` attached and use
-`https://github.com/<user>/<repo>/releases/latest/download/BiobuzzLink.exe`.
+Then send classmates the link to the repo. The release `v1.0` already carries two downloads:
+`Lochside-Robot-Kit.zip` (all the text, 69 KB) and `REV-Hardware-Client.zip` (the offline copy of REV's program).
 
 </details>

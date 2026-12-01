@@ -8,8 +8,8 @@ Links checked when this was written. For the main route you need **one** of thes
 | [FTC Driver Station app](#2-ftc-driver-station-app) | the device that drives the robot | ~40 MB |
 | [FTC Robot Controller app](#3-ftc-robot-controller-app-optional) | only if a phone is the robot controller | ~55 MB |
 | [Android Studio](#4-android-studio-optional) | only for the optional framework in `code/teamcode/` | ~1.2 GB |
-| [BiobuzzLink](#5-biobuzzlink-windows-optional) | optional debug console, needs the framework | 6.4 MB |
-| [Everything in one zip](#7-everything-in-one-file) | code + guides + client, if downloads are filtered | 2.9 MB |
+| [REV Hardware Client, offline copy](#5-rev-hardware-client-offline-copy) | the whole app in a zip, no download or install | 168 MB |
+| [Everything in one zip](#7-everything-in-one-file) | code + guides, if downloads are filtered | 69 KB |
 
 ---
 
@@ -72,17 +72,22 @@ ships with Android Gradle Plugin 8.13.2, which older versions refuse to open.
 Only needed for the framework in `code/teamcode/`, which uses Java packages and therefore cannot run on the
 hub's own editor. If you only want to drive the robot, skip this.
 
-## 5. BiobuzzLink (Windows, optional)
+## 5. REV Hardware Client, offline copy
 
-**Download:** <https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/latest/download/BiobuzzLink.exe>
-(release build) or [BiobuzzLink.exe](client/BiobuzzLink.exe) in this repo — 6.4 MB, no installer. Windows may warn
-because it is unsigned: **More info ▸ Run anyway**.
+**Download:** <https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/latest/download/REV-Hardware-Client.zip>
+— 168 MB. This is the **whole program in a folder**, not an installer: unzip it anywhere (a USB stick is fine) and
+run `REV Hardware Client.exe` from inside. It is the same app the 778 KB downloader in section 1 installs,
+packaged so it can be used where the downloader cannot — no admin rights to install, no internet to fetch the
+355 MB payload, or a filter that blocks `.exe` downloads.
 
-It opens with a six-step "How to use this" panel, so nobody has to read a manual first.
+Two honest notes:
 
-A debug console that shows every device on the hub with its PASS / FAIL / CHECK result and sliders to drive
-one device at a time. **It only works together with the framework in `code/teamcode/`** (it talks to the HTTP
-server on port 8765 that the BB OpModes start), so it does nothing with the OnBot Java scripts.
+* This is **REV Robotics' software, not ours.** It is here only so a class can use it offline. The official
+  download is in [section 1](#1-rev-hardware-client), and if REV publishes a newer version, that one wins.
+* The **USB driver** inside it (`dpinst_amd64.exe`, `wdi-simple.exe`) still needs administrator rights to install.
+  If the hub never shows up as a device, that is the step that failed.
+
+Windows may warn that the folder came from another computer: **More info ▸ Run anyway**.
 
 ## 6. Documentation
 
@@ -95,7 +100,7 @@ server on port 8765 that the BB OpModes start), so it does nothing with the OnBo
 ## 7. Everything in one file
 
 **Download:** <https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/latest/download/Lochside-Robot-Kit.zip>
-— 2.9 MB. The code, this guide, `SETUP.md`, the licence and the Windows client, in one zip.
+— 69 KB. The code, this guide, `SETUP.md`, `TODO.md` and the licence, in one zip. (No software: it is all text.)
 
 You can also use GitHub's **Code ▸ Download ZIP** button on the repository page, which needs no release.
 
@@ -114,7 +119,8 @@ What actually works, in order:
 
 1. **The main route needs no installer at all.** [SETUP.md](SETUP.md) uses the hub's own browser editor: a browser,
    the hub's Wi-Fi, done. Nothing to download, nothing to run on the school laptop.
-2. **The kit zip** - if only `.exe` downloads are filtered, this usually gets through.
+2. **The kit zip** - if only `.exe` downloads are filtered, this usually gets through. For the REV client itself,
+   the offline copy in [section 5](#5-rev-hardware-client-offline-copy) is the one to hand round.
 3. **The REV Hardware Client is needed once per hub**, not once per student, and it needs admin rights: run it on a
    teacher's laptop, or at home before the lesson.
 4. **Ask IT to allow-list** `github.com`, `raw.githubusercontent.com` and `revrobotics.com`, mentioning that these are
