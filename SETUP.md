@@ -129,12 +129,14 @@ are optional arm parts, and `imu` is the compass inside the hub. The names you s
 
    **You should see:** empty device slots grouped by type — motors, servos, and so on.
 
-5. Tap the first motor slot and name it exactly `motor0`. Then tap the next motor slot and name it `motor1`.
+5. Tap the slot for the socket the **left wheel's motor cable is actually plugged into**, and name it exactly
+   `motor0`. Do the same for the right wheel's socket, naming it `motor1`.
 
-   **You should see:** the two slots read `motor0` and `motor1`.
+   **You should see:** two slots now read `motor0` and `motor1`.
 
-   **Which socket the cable is in does not matter.** The program finds a motor by the name you give it here, not
-   by the port number — `motor0` simply means "whichever motor I called `motor0`".
+   **It is the name the program uses, not the port number.** The two motors do not have to be in ports 0 and 1 —
+   pick the slot that matches the socket the cable is really in, then give that slot the right name. Naming an
+   empty slot is the one way to end up with a robot that does nothing and no error to explain it.
 
 6. If the robot has servos plugged in, name the first `servo0` and the second `servo1`. If it has none, leave
    those slots alone — they are optional.
