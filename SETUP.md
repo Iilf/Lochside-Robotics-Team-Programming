@@ -58,8 +58,8 @@ write code — you copy and paste ours.**
 
    **If it asks for a password:** a Control Hub straight out of the box uses **`password`** — all lower case,
    that exact word. If that is refused, somebody has changed it: ask your team lead, who can set it back or read
-   the new one from the hub's own *Manage* page. (Changing it means every laptop and Driver Station has to
-   reconnect, so teams usually leave it alone.)
+   the new one from the hub's own *Manage* page. If nobody knows it, you can put the hub back to its factory
+   name and password with the button on the hub — see *If nobody knows the Wi-Fi password* below.
 
 4. Open the browser (Chrome or Edge is fine). In the address bar at the top type exactly `192.168.43.1:8080` and
    press Enter.
@@ -259,6 +259,38 @@ configuration (Part C) — a two-minute job for your team lead, not a code chang
 ---
 
 ## If something goes wrong
+
+**If nobody knows the Wi-Fi password.** You can put the hub back to its factory name and password **without
+installing anything** — there is a button on the Control Hub:
+
+1. Switch the robot's power off and wait 5 seconds.
+2. Press and hold the button on the Control Hub.
+3. Switch the power on **while still holding** the button.
+4. Watch the light on the hub: it starts solid blue, then blinks purple, yellow, blue, red, about five times in
+   quick succession.
+5. Let go of the button once that blinking has finished, then wait about 30 seconds.
+
+The hub now has its factory network name (starting `FTC-`) and the password `password` again. According to
+FIRST's instructions, **your programs and the robot configuration are not deleted** by this — but the hub's name
+changes, so the Wi-Fi network you join in Part A step 3 will have a different name. Rejoin it and carry on.
+
+A reset does **not** change how new the hub's software is. If Build fails with `cannot find symbol: IMU`, the
+hub's Robot Controller app is old; it has to be updated, and that is a file copy rather than a reset (see
+*The hub's software is old* below).
+
+**The hub's software is old** (Build fails with `cannot find symbol: IMU`). The Robot Controller app on the hub
+can be updated **without installing anything on the laptop**: when a Control Hub starts up, it installs any
+Android app (APK) sitting in its `FIRST/updates/` folder, then deletes the file.
+
+1. On the laptop, download the official app:
+   <https://github.com/FIRST-Tech-Challenge/FtcRobotController/releases/download/v12.0/FtcRobotController-release.apk>
+2. Connect the Control Hub to the laptop with a USB-C **data** cable. It should appear as a storage device, like
+   a phone.
+3. Open it, go into the `FIRST` folder, then `updates`, and copy the APK in there.
+4. Unplug, switch the hub's power off and on again, and wait a couple of minutes.
+
+You should not have to do this on a hub that is already up to date. If the hub never appears as a storage device,
+that is a USB driver problem — ask whoever looks after the school computers.
 
 **The browser page will not load** (Part A step 4). First check the laptop is still on the hub's Wi-Fi and try the
 address once more after 30 seconds — that fixes it most of the time. If it still will not load, the hub may use a
