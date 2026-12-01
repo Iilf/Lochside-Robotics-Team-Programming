@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+
+import java.util.Locale;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
@@ -125,6 +127,18 @@ public class RevControlHubHardware {
         if (motor1 != null) motor1.setZeroPowerBehavior(behavior);
         if (motor2 != null) motor2.setZeroPowerBehavior(behavior);
         if (motor3 != null) motor3.setZeroPowerBehavior(behavior);
+    }
+
+    /**
+     * The settings above, on one line, so you can see on the Driver Station that your Build really
+     * took them. Both programs show this.
+     */
+    public static String describeConfig() {
+        return String.format(Locale.US, "M0 %s | M1 %s | S0 %s trim %+.0f deg | S1 %s trim %+.0f deg",
+                MOTOR_0_INVERTED ? "INV" : "fwd",
+                MOTOR_1_INVERTED ? "INV" : "fwd",
+                SERVO_0_INVERTED ? "INV" : "fwd", SERVO_0_TRIM_DEGREES,
+                SERVO_1_INVERTED ? "INV" : "fwd", SERVO_1_TRIM_DEGREES);
     }
 
     /** Keeps the wiring default, or flips it when the motor is inverted in the constants above. */

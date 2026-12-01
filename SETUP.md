@@ -261,6 +261,32 @@ configuration (Part C) — a two-minute job for your team lead, not a code chang
 
 ---
 
+## Every setting, in two tables
+
+There is no settings screen. **All the numbers are in one block at the top of each file** — change one, press
+**Build**, run it again.
+
+*Direction and trim* — top of `RevControlHubHardware.java`:
+
+| If the robot… | Change |
+| --- | --- |
+| has a wheel spinning the wrong way | `MOTOR_0_INVERTED` or `MOTOR_1_INVERTED`: `false` → `true` |
+| has a servo swinging the wrong way | `SERVO_0_INVERTED` or `SERVO_1_INVERTED`: `false` → `true` |
+| has a servo sitting off-centre | `SERVO_0_TRIM_DEGREES` or `SERVO_1_TRIM_DEGREES`: `5` means five degrees |
+
+*Driving and turning* — top of `RevControlHubTestAuto.java`, and `RevControlHubTestTeleOp.java`:
+
+| If the robot… | Change |
+| --- | --- |
+| turns the wrong way in the routine | `TURN_DEGREES`: flip the sign, `-90` ↔ `90` |
+| drives too far or not far enough | `DRIVE_1_INCHES`, `DRIVE_2_INCHES` — but if it is off by the same *proportion* every time, it is the wheel size: `WHEEL_DIAMETER_INCHES` and `COUNTS_PER_MOTOR_REV` |
+| is too fast or too violent | `DRIVE_POWER`, `TURN_POWER` (0 to 1) |
+| feels wrong in turbo | `FAST_SPEED`, `SLOW_SPEED` in the TeleOp |
+
+**Did my change take?** Press **INIT** and read the Driver Station: there is a **Config** line showing
+`M0`, `M1`, `S0`, `S1` with their invert and trim. If it does not show what you typed, the Build did not take —
+press **Build** again and wait for `BUILD SUCCESSFUL`.
+
 ## If something goes wrong
 
 **If nobody knows the Wi-Fi password.** You can put the hub back to its factory name and password **without

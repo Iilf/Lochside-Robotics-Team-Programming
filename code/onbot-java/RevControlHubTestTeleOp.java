@@ -4,14 +4,28 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
+import java.util.Locale;
+
 @TeleOp(name = "REV Hub: Pro Arcade & Servo TeleOp", group = "Testing")
 public class RevControlHubTestTeleOp extends LinearOpMode {
 
     RevControlHubHardware robot = new RevControlHubHardware();
 
-    // Tuning Parameters
-    private static final double MAX_RAMP_RATE = 0.05; // Acceleration smoothing rate
-    private static final double DEADBAND = 0.05;      // Joystick drift threshold
+    // =====================================================================================
+    // SETTINGS - change one, press BUILD, drive it again.
+    // =====================================================================================
+
+    /** Speed with X pressed (turbo on), 0 to 1. */
+    private static final double FAST_SPEED = 1.0;
+
+    /** Speed normally (turbo off), 0 to 1. 0.5 = half speed, the safe default for a new robot. */
+    private static final double SLOW_SPEED = 0.5;
+
+    /** How quickly the motors ramp up and down each loop. Smaller = gentler. */
+    private static final double MAX_RAMP_RATE = 0.05;
+
+    /** Joystick values below this are ignored (stick drift). */
+    private static final double DEADBAND = 0.05;
 
     private double currentMotor0Power = 0.0;
     private double currentMotor1Power = 0.0;
@@ -25,6 +39,7 @@ public class RevControlHubTestTeleOp extends LinearOpMode {
         robot.init(hardwareMap);
 
         telemetry.addData("Status", "Initialized. Press Play to Start TeleOp Test.");
+        telemetry.addData("Config", "%s", RevControlHubHardware.describeConfig());
         telemetry.update();
 
         waitForStart();
@@ -44,7 +59,7 @@ public class RevControlHubTestTeleOp extends LinearOpMode {
             }
             previousXState = currentXState;
 
-            double speedMultiplier = isTurboMode ? 1.0 : 0.5;
+            double speedMultiplier = isTurboMode ? FAST_SPEED : SLOW_SPEED;
 
 
             // --- 2. RIGHT JOYSTICK DRIVE (EXPO CURVE + DEADBAND) ---
@@ -84,8 +99,11 @@ public class RevControlHubTestTeleOp extends LinearOpMode {
 
 
             // --- 4. TELEMETRY DISPLAY ---
+            telemetry.addData("=== CONFIG ===", "%s", RevControlHubHardware.describeConfig());
             telemetry.addData("=== BATTERY ===", "%.2f V", robot.getBatteryVoltage());
-            telemetry.addData("=== MODE ===", "Turbo: %s (Press X)", isTurboMode ? "ON [100%%]" : "OFF [50%%]");
+            telemetry.addData("=== MODE ===", "Turbo: %s (Press X)",
+                    isTurboMode ? String.format(Locale.US, "ON [%.0f%%]", FAST_SPEED * 100)
+                            : String.format(Locale.US, "OFF [%.0f%%]", SLOW_SPEED * 100));
             telemetry.addData("=== MOTORS ===", "L: %.2f | R: %.2f", currentMotor0Power, currentMotor1Power);
             telemetry.addData("=== SERVOS ===", "S0: %.2f | S1: %.2f", servo0Pos, servo1Pos);
 

@@ -10,14 +10,41 @@ public class RevControlHubTestAuto extends LinearOpMode {
 
     RevControlHubHardware robot = new RevControlHubHardware();
 
-    // REV HD Hex Motor Constants (20:1 Spur Gearbox & 90mm Wheel)
-    private static final double COUNTS_PER_MOTOR_REV = 560.0;
-    private static final double WHEEL_DIAMETER_INCHES = 3.5433;
-    private static final double COUNTS_PER_INCH = COUNTS_PER_MOTOR_REV / (WHEEL_DIAMETER_INCHES * Math.PI);
+    // =====================================================================================
+    // SETTINGS - every number you might want to change is in this block.
+    // Change one, press BUILD in OnBot Java, run it again. Nothing else needs editing.
+    // =====================================================================================
 
-    // Turn, in degrees. Negative = clockwise (right) on the IMU. This is the one number to change.
+    /** How far to drive on the first leg, in inches. */
+    private static final double DRIVE_1_INCHES = 24.0;
+
+    /** How far to drive after the turn, in inches. */
+    private static final double DRIVE_2_INCHES = 12.0;
+
+    /** How hard to drive, 0 to 1. Lower is slower and gentler. */
+    private static final double DRIVE_POWER = 0.5;
+
+    /** Turn, in DEGREES. Negative = clockwise (to the robot's right). Flip the sign if it turns the wrong way. */
     private static final double TURN_DEGREES = -90.0;
+
+    /** How close to the target angle counts as finished, in degrees. */
     private static final double TURN_TOLERANCE_DEGREES = 2.0;
+
+    /** How hard to turn, 0 to 1. */
+    private static final double TURN_POWER = 0.4;
+
+    /** Where the two servos go in the middle of the routine, 0 to 1 (0.5 is centre). */
+    private static final double SERVO_0_ACTIVE_POSITION = 1.0;
+    private static final double SERVO_1_ACTIVE_POSITION = 0.0;
+
+    // --- The two lines below describe your wheels. Only change them if you change wheels or gearboxes. ---
+    /** Encoder counts per turn of the motor shaft: HD Hex 20:1 = 560, 40:1 = 1120. */
+    private static final double COUNTS_PER_MOTOR_REV = 560.0;
+
+    /** Wheel diameter in inches: 90 mm = 3.5433, 96 mm = 3.7795. */
+    private static final double WHEEL_DIAMETER_INCHES = 3.5433;
+
+    private static final double COUNTS_PER_INCH = COUNTS_PER_MOTOR_REV / (WHEEL_DIAMETER_INCHES * Math.PI);
 
     @Override
     public void runOpMode() {
@@ -44,26 +71,26 @@ public class RevControlHubTestAuto extends LinearOpMode {
             setServos(0.5, 0.5);
             sleep(500);
 
-            // Step 2: Drive Forward 24 Inches
-            telemetry.addData("Auto Step", "1/5: Driving Forward 24 in");
+            // Step 2: drive forward
+            telemetry.addData("Auto Step", "1/5: Driving Forward %.0f in", DRIVE_1_INCHES);
             telemetry.update();
-            driveDistance(24.0, 0.5);
+            driveDistance(DRIVE_1_INCHES, DRIVE_POWER);
 
             // Step 3: Actuate Servos
             telemetry.addData("Auto Step", "2/5: Actuating Servos");
             telemetry.update();
-            setServos(1.0, 0.0);
+            setServos(SERVO_0_ACTIVE_POSITION, SERVO_1_ACTIVE_POSITION);
             sleep(1000);
 
-            // Step 4: Turn 90 Degrees Right (IMU)
-            telemetry.addData("Auto Step", "3/5: Turning 90 Deg Right");
+            // Step 4: turn on the IMU
+            telemetry.addData("Auto Step", "3/5: Turning %.0f deg", TURN_DEGREES);
             telemetry.update();
-            turnToAngle(TURN_DEGREES, 0.4);
+            turnToAngle(TURN_DEGREES, TURN_POWER);
 
-            // Step 5: Drive Forward 12 Inches
-            telemetry.addData("Auto Step", "4/5: Driving Forward 12 in");
+            // Step 5: drive again
+            telemetry.addData("Auto Step", "4/5: Driving Forward %.0f in", DRIVE_2_INCHES);
             telemetry.update();
-            driveDistance(12.0, 0.5);
+            driveDistance(DRIVE_2_INCHES, DRIVE_POWER);
 
             // Step 6: Reset Servos & Store Heading
             telemetry.addData("Auto Step", "5/5: Resetting Servos");

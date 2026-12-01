@@ -56,6 +56,8 @@ not hard against one end.
 - [ ] Run **REV Hub: Pro Arcade & Servo TeleOp**: INIT, then START, then move the right stick.
 - [ ] Check the wheels go the same way and that pushing up rolls the robot forward. If not, Part F of
       [SETUP.md](SETUP.md).
+- [ ] Look at the **Config** line on the Driver Station telemetry: it shows M0, M1, S0, S1 with their invert and
+      trim. If it does not match the file you edited, the Build did not take.
 - [ ] Check the servos swing the right way and return to centre. If not, the invert/trim constants.
 - [ ] Press STOP.
 
