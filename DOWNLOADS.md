@@ -99,10 +99,10 @@ It has its own package release (`rev-hardware-client`) rather than riding along 
 
 You can also use GitHub's **Code ▸ Download ZIP** button on the repository page, which needs no release.
 
-## 7. Experimental build (faster)
+## 7. v1.6.1 — experimental, faster
 
 A **pre-release** with the five speed numbers turned up sits next to the normal one:
-<https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/tag/experimental-fast>
+<https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/tag/v1.6.1>
 
 Slower to list, harder to stop: it accelerates faster, drives harder and turns with more authority. On a 6×6
 that means more current, and a battery that sags under load browns out the hub — which looks like the robot
