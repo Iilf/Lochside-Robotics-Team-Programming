@@ -7,9 +7,8 @@ Links checked when this was written. For the main route you need **one** of thes
 | [REV Hardware Client](#1-rev-hardware-client) | hub setup, firmware, USB driver — install this first | ~1 MB + updates |
 | [FTC Driver Station app](#2-ftc-driver-station-app) | the device that drives the robot | ~40 MB |
 | [FTC Robot Controller app](#3-ftc-robot-controller-app-optional) | only if a phone is the robot controller | ~55 MB |
-| [Android Studio](#4-android-studio-optional) | only for the optional framework in `code/teamcode/` | ~1.2 GB |
-| [REV Hardware Client, offline copy](#5-rev-hardware-client-offline-copy) | the whole app in a zip, no download or install | 168 MB |
-| [Everything in one zip](#7-everything-in-one-file) | code + guides, if downloads are filtered | 69 KB |
+| [REV Hardware Client, offline copy](#4-rev-hardware-client-offline-copy) | the whole app in a zip, no download or install | 168 MB |
+| [Everything in one zip](#6-everything-in-one-file) | code + guides, if downloads are filtered | 69 KB |
 
 ---
 
@@ -64,15 +63,8 @@ starts the OpModes. To install by hand, allow *"install unknown apps"* for your 
 Only if a **phone** is the robot controller. A Control Hub gets its app from the REV Hardware Client instead.
 On a hub, an APK dropped into `/sdcard/FIRST/updates/` is installed on the next boot, then deleted.
 
-## 4. Android Studio (optional)
 
-**Download:** <https://developer.android.com/studio> &nbsp;·&nbsp; **Narwhal 3 Feature Drop or newer** — SDK v12.0
-ships with Android Gradle Plugin 8.13.2, which older versions refuse to open.
-
-Only needed for the framework in `code/teamcode/`, which uses Java packages and therefore cannot run on the
-hub's own editor. If you only want to drive the robot, skip this.
-
-## 5. REV Hardware Client, offline copy
+## 4. REV Hardware Client, offline copy
 
 **Download:** <https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/download/rev-hardware-client/REV-Hardware-Client.zip>
 — 168 MB. This is the **whole program in a folder**, not an installer: unzip it anywhere (a USB stick is fine) and
@@ -92,7 +84,7 @@ Windows may warn that the folder came from another computer: **More info ▸ Run
 It has its own package release (`rev-hardware-client`) rather than riding along with every code release: one
 168 MB download, and the code releases stay small.
 
-## 6. Documentation
+## 5. Documentation
 
 | Link | What for |
 | --- | --- |
@@ -100,14 +92,14 @@ It has its own package release (`rev-hardware-client`) rather than riding along 
 | <https://ftc-docs.firstinspires.org/en/latest/programming_resources/shared/control_system_intro/The-FTC-Control-System.html> | how Control Hub / Driver Hub / Driver Station fit together |
 | <https://docs.revrobotics.com/rev-hardware-client/> | REV Hardware Client manual |
 
-## 7. Everything in one file
+## 6. Everything in one file
 
 **Download:** <https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/latest/download/Lochside-Robot-Kit.zip>
 — 69 KB. The code, this guide, `SETUP.md`, `TODO.md` and the licence, in one zip. (No software: it is all text.)
 
 You can also use GitHub's **Code ▸ Download ZIP** button on the repository page, which needs no release.
 
-## 8. Experimental build (faster)
+## 7. Experimental build (faster)
 
 A **pre-release** with the five speed numbers turned up sits next to the normal one:
 <https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/tag/experimental-fast>
@@ -133,7 +125,7 @@ What actually works, in order:
 1. **The main route needs no installer at all.** [SETUP.md](SETUP.md) uses the hub's own browser editor: a browser,
    the hub's Wi-Fi, done. Nothing to download, nothing to run on the school laptop.
 2. **The kit zip** - if only `.exe` downloads are filtered, this usually gets through. For the REV client itself,
-   the offline copy in [section 5](#5-rev-hardware-client-offline-copy) is the one to hand round.
+   the offline copy in [section 5](#4-rev-hardware-client-offline-copy) is the one to hand round.
 3. **The REV Hardware Client is needed once per hub**, not once per student, and it needs admin rights: run it on a
    teacher's laptop, or at home before the lesson.
 4. **Ask IT to allow-list** `github.com`, `raw.githubusercontent.com` and `revrobotics.com`, mentioning that these are

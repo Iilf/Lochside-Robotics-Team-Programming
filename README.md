@@ -1,8 +1,7 @@
 # Lochside robot code
 
-Seven Java files for a REV Control Hub, plus an optional Android Studio project. **No Android Studio and no
-SDK download are needed for the main route** — the hub has its own code editor (OnBot Java), you paste the
-files in and press Build.
+Seven Java files for a REV Control Hub. **No Android Studio, no SDK download** — the hub has its own code
+editor (OnBot Java): you paste the files into a browser and press Build.
 
 **[What it does](#what-it-actually-does)** &nbsp;·&nbsp; **[Build it](TODO.md)** &nbsp;·&nbsp; **[Set it up](SETUP.md)** &nbsp;·&nbsp; **[Downloads](DOWNLOADS.md)**
 
@@ -21,28 +20,20 @@ servo brackets go on, which is **after** the servos have been told to centre, no
 | **REV Hub: Drive** | **Yes** | arcade drive (skid steer) on the right stick, X toggles turbo (50 % / 100 %) with rumble, left stick sweeps two servos. Screen: battery and speed only |
 | **REV Hub: Debug** | **Yes** | exactly the same driving, but the screen also shows the config, motor powers, servo positions and compass heading — for when something is wrong |
 | **REV Hub: HD Hex Autonomous Routine** | **Yes, on encoders** | drives 24 in, moves the servos, turns 90° on the IMU, drives 12 in, parks |
-| **BB 0 / BB 1** (optional, Android Studio) | **No** | a diagnostic harness: finds every device, tests it PASS/FAIL/CHECK, drives **one device at a time** |
 
-So: the TeleOp is the thing that drives. It is a **6×6 skid steer** — six wheels, three per side, and each side driven by one motor, so it turns by dragging the wheels sideways (no mecanum, no odometry, no vision,
+So: the TeleOp is the thing that drives. It is a **6×6 skid steer** — six wheels, three per side, and each side driven by one motor, so it turns by dragging the wheels sideways — no mecanum, no odometry, no vision,
 no field-centric control. The autonomous routine is a fixed sequence, not a real autonomous.
 
 Both scripts need the hardware to match their names — `motor0`, `motor1`, `servo0`, `servo1` — see
 [SETUP.md](SETUP.md).
 
-## Two sets — you probably only want the first
+## What is in the repo
 
-| Set | Where | Written by | Needs |
-| --- | --- | --- | --- |
-| **Hub scripts** | `code/onbot-java/` | me, by hand, in the hub's editor | just the hub |
-| **Framework** | `code/teamcode/` | AI-assisted in an earlier session | Android Studio + the SDK v12.0 project |
+Everything is in `code/onbot-java/` — seven files in **one flat folder**, on purpose: OnBot Java has no
+packages, so the files live side by side. There is no Android Studio project here and nothing to install.
 
-The seven scripts are one flat folder on purpose: OnBot Java has no packages, so the files live side by side.
-The framework has 8 package folders and cannot be used from OnBot Java at all — it needs a real Android
-Studio project, and it is **not** required for anything above.
-
-> **Provenance, so nobody is misled:** the seven OnBot Java scripts are my own hand-written test code.
-> The `code/teamcode/` framework was produced with AI assistance; it has been compiled against the SDK v12.0
-> jars but never run on a real hub.
+> **Provenance, so nobody is misled:** the seven OnBot Java scripts are my own hand-written test code. They
+> have been compiled against the SDK v12.0 classes; they have not yet been run on a real hub.
 
 ## Where the code goes
 
@@ -79,41 +70,19 @@ including naming the parts and what to do when a wheel spins the wrong way.
 
 ## A motor spins the wrong way, or a servo is off centre
 
-Both routes have this, as plain constants — no logic to rewrite:
+All of it is in **one file, `RobotSettings.java`** — no logic to rewrite:
 
-| Route | Where |
+| Setting | What it does |
 | --- | --- |
-| OnBot Java | top of `RevControlHubHardware.java`: `MOTOR_0_INVERTED`, `MOTOR_1_INVERTED`, `SERVO_0_INVERTED`, `SERVO_1_INVERTED`, `SERVO_0_TRIM_DEGREES`, `SERVO_1_TRIM_DEGREES` (5 = 5°) |
-| Framework | in BB 1 on the gamepad: **X** inverts the selected device, **D-pad left/right** trims a servo by 2.7°, **BACK** resets — saved on the hub |
+| `MOTOR_0_INVERTED`, `MOTOR_1_INVERTED` | flip a side of the drive |
+| `SERVO_0_INVERTED`, `SERVO_1_INVERTED` | mirror a servo |
+| `SERVO_0_TRIM_DEGREES`, `SERVO_1_TRIM_DEGREES` | nudge a servo's centre, in degrees |
+| `SERVO_0_MIN` / `MAX`, `SERVO_1_MIN` / `MAX` | the stops the arm is never driven past |
 
-Change a constant, press **Build** again. That is the whole loop.
-
-## Option B: the Android Studio framework
-
-Only worth it if you already have Android Studio and the FTC SDK v12.0 project. It adds device detection,
-low-power verification and a gamepad page for driving one device at a time — it does **not** replace the
-TeleOp for driving a robot. See [SETUP.md](SETUP.md#option-b-the-android-studio-framework) and
-[code/README.md](code/README.md).
+Change a value, press **Build** again. That is the whole loop.
 
 ## Licence
 
 Same BSD-style licence as the FTC SDK it builds on — see [LICENSE](LICENSE).
 
----
 
-<details>
-<summary><b>Publishing this folder (team lead)</b></summary>
-
-```bash
-cd "github publish"
-git init -b main
-git add .
-git commit -m "Lochside robot code"
-git remote add origin https://github.com/<user>/<repo>.git
-git push -u origin main
-```
-
-Then send classmates the link to the repo. The release `v1.4` already carries two downloads:
-`Lochside-Robot-Kit.zip` (all the text, 69 KB) and `REV-Hardware-Client.zip` (the offline copy of REV's program).
-
-</details>

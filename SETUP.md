@@ -38,8 +38,8 @@ write code — you copy and paste mine.**
    `RevControlHubHardware.java`, `RevControlHubDriveTeleOp.java`, `RevControlHubTestTeleOp.java`,
    `RevControlHubTestAuto.java`, `RevControlHubCalibrate.java`, `PoseStorage.java`, `RobotSettings.java`.
 
-> **You do not need Android Studio.** That is a large programming program, and it is only for a second, optional
-> set of code this guide does not use.
+> **You do not need Android Studio.** That is a large programming program for writing apps; everything here runs
+> in the hub's own editor.
 
 ---
 
@@ -374,20 +374,3 @@ degrees further round). Build, try again.
 * This is practice code: six-wheel skid-steer driving, a fixed routine, no camera and no game strategy. It is not
   competition code.
 * Use only the official, unmodified Driver Station app.
-
----
-
-## Option B — the Android Studio project (you can ignore this)
-
-`code/teamcode/` is a second, optional set of code: a diagnostic framework that finds every device on the robot
-and tests it. It needs **Android Studio** (a big programming program) and the stock FTC SDK v12.0 project,
-because it uses Java packages, which OnBot Java does not support.
-
-1. Get the SDK: <https://github.com/FIRST-Tech-Challenge/FtcRobotController/releases/tag/v12.0>
-2. Copy the eight folders from `code/teamcode/` into
-   `<project>/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/`
-3. Open the project, let it sync, pick the **TeamCode** run configuration, Run with the hub on USB-C.
-
-It gives you **BB 0 - Detect, Verify & Control** (finds every device, tests each one PASS/FAIL/CHECK) and **BB 1 -
-Gamepad Control** (drives one device at a time, and where X / D-pad / BACK set direction and trim on the hub).
-It does **not** drive a robot. Details: [code/README.md](code/README.md).
