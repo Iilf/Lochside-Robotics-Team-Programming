@@ -27,11 +27,21 @@ public class RevControlHubTestAuto extends LinearOpMode {
     /** Turn, in DEGREES. Negative = clockwise (to the robot's right). Flip the sign if it turns the wrong way. */
     private static final double TURN_DEGREES = -90.0;
 
-    /** How close to the target angle counts as finished, in degrees. */
-    private static final double TURN_TOLERANCE_DEGREES = 2.0;
+    /** How close to the target angle counts as finished, in degrees. 4 is realistic for six wheels
+     *  scrubbing sideways; asking for 1 or 2 will make the robot hunt for ever. */
+    private static final double TURN_TOLERANCE_DEGREES = 4.0;
 
-    /** How hard to turn, 0 to 1. */
-    private static final double TURN_POWER = 0.4;
+    /** How hard to turn, 0 to 1. Six wheels fighting the floor need a firm push, not a gentle one. */
+    private static final double TURN_POWER = 0.5;
+
+    /** Never turn slower than this, or the robot stalls and the turn never finishes. */
+    private static final double TURN_MIN_POWER = 0.25;
+
+    /** Give up on a turn after this long and carry on, rather than spinning for ever. */
+    private static final long TURN_TIMEOUT_MS = 6000;
+
+    /** Give up on a drive segment after this long (a stalled wheel would otherwise hang here). */
+    private static final long DRIVE_TIMEOUT_MS = 6000;
 
     /** Where the two servos go in the middle of the routine, 0 to 1 (0.5 is centre). */
     private static final double SERVO_0_ACTIVE_POSITION = 1.0;
@@ -123,7 +133,14 @@ public class RevControlHubTestAuto extends LinearOpMode {
         robot.motor0.setPower(Math.abs(power));
         robot.motor1.setPower(Math.abs(power));
 
+        long started = System.currentTimeMillis();
         while (opModeIsActive() && robot.motor0.isBusy() && robot.motor1.isBusy()) {
+            if (System.currentTimeMillis() - started > DRIVE_TIMEOUT_MS) {
+                telemetry.addData("Driving", "gave up after %.0f s - a wheel is blocked or slipping",
+                        DRIVE_TIMEOUT_MS / 1000.0);
+                telemetry.update();
+                break;
+            }
             telemetry.addData("Driving", "Target: %.1f in (%d ticks)", inches, moveTicks);
             telemetry.addData("Motor 0 Ticks", "%d / %d", robot.motor0.getCurrentPosition(), targetLeft);
             telemetry.addData("Motor 1 Ticks", "%d / %d", robot.motor1.getCurrentPosition(), targetRight);
@@ -143,11 +160,19 @@ public class RevControlHubTestAuto extends LinearOpMode {
         robot.imu.resetYaw();
 
         double error = targetHeading;
+        long started = System.currentTimeMillis();
         while (opModeIsActive() && Math.abs(error) > TURN_TOLERANCE_DEGREES) {
+            if (System.currentTimeMillis() - started > TURN_TIMEOUT_MS) {
+                telemetry.addData("Turning", "gave up %.0f deg short after %.0f s", error,
+                        TURN_TIMEOUT_MS / 1000.0);
+                telemetry.update();
+                break;
+            }
             double currentYaw = robot.imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
             error = targetHeading - currentYaw;
 
-            double turnPower = Math.signum(error) * Math.min(Math.abs(power), Math.abs(error) * 0.015 + 0.1);
+            double want = Math.max(TURN_MIN_POWER, Math.abs(error) * 0.015 + 0.1);
+            double turnPower = Math.signum(error) * Math.min(Math.abs(power), want);
 
             if (robot.motor0 != null) robot.motor0.setPower(-turnPower);
             if (robot.motor1 != null) robot.motor1.setPower(turnPower);

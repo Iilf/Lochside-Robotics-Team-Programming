@@ -15,7 +15,8 @@ Each step says what you should see. If it does not say that, stop there rather t
 
 ## 2. Fit the motors, not the servos
 
-- [ ] Bolt the two motors to the chassis and plug them into the Control Hub's motor ports.
+- [ ] Fit the six wheels and the two motors: `motor0` drives the three on the left, `motor1` the three on the
+      right (chain, belt or gears — whatever the kit uses). Plug them into the hub's motor ports.
 - [ ] Fit the wheels.
 - [ ] Plug the servo cables into the hub, but do **not** fit the arms/brackets to the servos yet.
 

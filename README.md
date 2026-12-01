@@ -18,12 +18,12 @@ servo brackets go on, which is **after** the servos have been told to centre, no
 
 | Thing | Can it drive? | What it does |
 | --- | --- | --- |
-| **REV Hub: Drive** | **Yes** | 2-wheel arcade drive on the right stick, X toggles turbo (50 % / 100 %) with rumble, left stick sweeps two servos. Screen: battery and speed only |
+| **REV Hub: Drive** | **Yes** | arcade drive (skid steer) on the right stick, X toggles turbo (50 % / 100 %) with rumble, left stick sweeps two servos. Screen: battery and speed only |
 | **REV Hub: Debug** | **Yes** | exactly the same driving, but the screen also shows the config, motor powers, servo positions and compass heading — for when something is wrong |
 | **REV Hub: HD Hex Autonomous Routine** | **Yes, on encoders** | drives 24 in, moves the servos, turns 90° on the IMU, drives 12 in, parks |
 | **BB 0 / BB 1** (optional, Android Studio) | **No** | a diagnostic harness: finds every device, tests it PASS/FAIL/CHECK, drives **one device at a time** |
 
-So: the TeleOp is the thing that drives. It is a 2-wheel arcade robot — no mecanum, no odometry, no vision,
+So: the TeleOp is the thing that drives. It is a **6×6 skid steer** — six wheels, three per side, and each side driven by one motor, so it turns by dragging the wheels sideways (no mecanum, no odometry, no vision,
 no field-centric control. The autonomous routine is a fixed sequence, not a real autonomous.
 
 Both scripts need the hardware to match their names — `motor0`, `motor1`, `servo0`, `servo1` — see
@@ -111,7 +111,7 @@ git remote add origin https://github.com/<user>/<repo>.git
 git push -u origin main
 ```
 
-Then send classmates the link to the repo. The release `v1.1` already carries two downloads:
+Then send classmates the link to the repo. The release `v1.2` already carries two downloads:
 `Lochside-Robot-Kit.zip` (all the text, 69 KB) and `REV-Hardware-Client.zip` (the offline copy of REV's program).
 
 </details>

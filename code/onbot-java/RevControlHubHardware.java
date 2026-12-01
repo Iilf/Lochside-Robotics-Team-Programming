@@ -14,7 +14,7 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 public class RevControlHubHardware {
 
-    // Motors (Ports 0 & 1 for 2-wheel HD Hex drive)
+    // Motors: motor0 drives the three left wheels, motor1 the three right ones (6x6 skid steer).
     public DcMotorEx motor0 = null; // Left Motor
     public DcMotorEx motor1 = null; // Right Motor
     public DcMotorEx motor2 = null;

@@ -291,6 +291,7 @@ There is no settings screen. **All the numbers are in one block at the top of ea
 | If the robot… | Change |
 | --- | --- |
 | turns the wrong way in the routine | `TURN_DEGREES`: flip the sign, `-90` ↔ `90` |
+| turns for ages, or stops short | `TURN_TOLERANCE_DEGREES` (4° is realistic with six wheels scrubbing), `TURN_POWER`, `TURN_MIN_POWER`, `TURN_TIMEOUT_MS` |
 | drives too far or not far enough | `DRIVE_1_INCHES`, `DRIVE_2_INCHES` — but if it is off by the same *proportion* every time, it is the wheel size: `WHEEL_DIAMETER_INCHES` and `COUNTS_PER_MOTOR_REV` |
 | is too fast or too violent | `DRIVE_POWER`, `TURN_POWER` (0 to 1) |
 | feels wrong in turbo | `FAST_SPEED`, `SLOW_SPEED` in the TeleOp |
@@ -359,7 +360,7 @@ degrees further round). Build, try again.
 * The first run of any new program happens with the robot on blocks.
 * Keep the Driver Station **STOP** button within reach whenever the robot is powered.
 * Keep fingers, hair and loose clothing away from wheels and servos.
-* This is practice code: two-wheel arcade driving, a fixed routine, no camera and no game strategy. It is not
+* This is practice code: six-wheel skid-steer driving, a fixed routine, no camera and no game strategy. It is not
   competition code.
 * Use only the official, unmodified Driver Station app.
 
