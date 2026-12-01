@@ -18,7 +18,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
  *       It stops itself.</li>
  *   <li>Measure how far the robot actually travelled, in inches.</li>
  *   <li>counts per inch = {@link #TARGET_COUNTS} divided by those inches.</li>
- *   <li>Put that number into {@code MEASURED_COUNTS_PER_INCH} at the top of RevControlHubTestAuto.java.</li>
+ *   <li>Put that number into {@code MEASURED_COUNTS_PER_INCH} in RobotSettings.java.</li>
  * </ol>
  */
 @TeleOp(name = "REV Hub: Calibrate", group = "Setup")
@@ -87,7 +87,7 @@ public class RevControlHubCalibrate extends LinearOpMode {
             telemetry.addData("Average", "%d", average);
             telemetry.addData("", "Now measure how far the robot went, in inches.");
             telemetry.addData("", "counts per inch = %d / inches", average);
-            telemetry.addData("", "Put that in MEASURED_COUNTS_PER_INCH.");
+            telemetry.addData("", "Put that in MEASURED_COUNTS_PER_INCH (RobotSettings).");
             telemetry.update();
             sleep(100);
         }

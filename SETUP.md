@@ -32,11 +32,11 @@ write code — you copy and paste ours.**
    school laptop.
 3. **A laptop with a web browser.** Nothing to install. If the laptop refuses to join the robot's Wi-Fi, ask
    whoever looks after the school computers to allow it.
-4. **The six code files.** Download the kit zip
+4. **The seven code files.** Download the kit zip
    (<https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/latest/download/Lochside-Robot-Kit.zip>),
-   right-click it, choose **Extract All**, and open the folder `code\onbot-java`. The six files are in there:
+   right-click it, choose **Extract All**, and open the folder `code\onbot-java`. The seven files are in there:
    `RevControlHubHardware.java`, `RevControlHubDriveTeleOp.java`, `RevControlHubTestTeleOp.java`,
-   `RevControlHubTestAuto.java`, `RevControlHubCalibrate.java`, `PoseStorage.java`.
+   `RevControlHubTestAuto.java`, `RevControlHubCalibrate.java`, `PoseStorage.java`, `RobotSettings.java`.
 
 > **You do not need Android Studio.** That is a large programming program, and it is only for a second, optional
 > set of code we are not using today.
@@ -79,7 +79,7 @@ write code — you copy and paste ours.**
 
 ---
 
-## Part B — paste in the six files
+## Part B — paste in the seven files
 
 You do the same four actions once per file: make a new file, give it the exact name, paste in the matching text.
 The names must be letter-for-letter correct, including capitals.
@@ -97,11 +97,11 @@ The names must be letter-for-letter correct, including capitals.
 
    **You should see:** the page fill with text. Do not worry what any of it means.
 
-4. Repeat steps 1–3 for the other five, one at a time: `RevControlHubDriveTeleOp.java`, then
+4. Repeat steps 1–3 for the other six, one at a time: `RevControlHubDriveTeleOp.java`, then
    `RevControlHubTestTeleOp.java`, then `RevControlHubTestAuto.java`, then `RevControlHubCalibrate.java`, then
-   `PoseStorage.java`.
+   `PoseStorage.java`, then `RobotSettings.java`.
 
-   **You should see:** six files in the list on the left, each with text in it.
+   **You should see:** seven files in the list on the left, each with text in it.
 
 5. Click **Build** once (wrench icon, top of the editor).
 
@@ -260,7 +260,7 @@ code assumes — show a team lead rather than guessing numbers.
 
 ## Part F — if one wheel spins the wrong way
 
-1. In OnBot Java, click `RevControlHubHardware.java` in the file list.
+1. In OnBot Java, click `RobotSettings.java` in the file list.
 
 2. Near the top you will find `MOTOR_0_INVERTED = false` and `MOTOR_1_INVERTED = false`. Change the `false` to
    `true` for the wheel that spins the wrong way — that one word only.
@@ -284,27 +284,28 @@ configuration (Part C) — a two-minute job for your team lead, not a code chang
 
 ## Every setting, in two tables
 
-There is no settings screen. **All the numbers are in one block at the top of each file** — change one, press
-**Build**, run it again.
+There is no settings screen. **Every number is in one file: `RobotSettings.java`.** Change one, press **Build**,
+run it again. Nothing else in the project needs editing.
 
-*Direction and trim* — top of `RevControlHubHardware.java`:
-
-| If the robot… | Change |
+| If the robot… | Change in `RobotSettings.java` |
 | --- | --- |
 | has a wheel spinning the wrong way | `MOTOR_0_INVERTED` or `MOTOR_1_INVERTED`: `false` → `true` |
 | has a servo swinging the wrong way | `SERVO_0_INVERTED` or `SERVO_1_INVERTED`: `false` → `true` |
 | has a servo sitting off-centre | `SERVO_0_TRIM_DEGREES` or `SERVO_1_TRIM_DEGREES`: `5` means five degrees |
+| must not push its arm past a stop | `SERVO_0_MIN` / `SERVO_0_MAX`, `SERVO_1_MIN` / `SERVO_1_MAX` — as a fraction of travel, `0.10` to `0.90` |
 
-*Driving and turning* — top of `RevControlHubTestAuto.java`, and `RevControlHubTestTeleOp.java`:
-
-| If the robot… | Change |
+| If the routine… | Change in `RobotSettings.java` |
 | --- | --- |
-| turns the wrong way in the routine | `TURN_DEGREES`: flip the sign, `-90` ↔ `90` |
+| turns the wrong way | `TURN_DEGREES`: flip the sign, `-90` ↔ `90` |
 | turns for ages, or stops short | `TURN_TOLERANCE_DEGREES` (4° is realistic with six wheels scrubbing), `TURN_POWER`, `TURN_MIN_POWER`, `TURN_TIMEOUT_MS` |
 | drives the wrong distance *everywhere* | `MEASURED_COUNTS_PER_INCH` — run *REV Hub: Calibrate* and measure, rather than trusting the wheel size |
 | drives too far or not far enough | `DRIVE_1_INCHES`, `DRIVE_2_INCHES` — but if it is off by the same *proportion* every time, it is the wheel size: `WHEEL_DIAMETER_INCHES` and `COUNTS_PER_MOTOR_REV` |
 | is too fast or too violent | `DRIVE_POWER`, `TURN_POWER` (0 to 1) |
-| feels wrong in turbo | `FAST_SPEED`, `SLOW_SPEED` in the TeleOp |
+| feels wrong in turbo | `FAST_SPEED`, `SLOW_SPEED` |
+
+**Servo limits** are the safety net: every servo command - from the stick, from the routine, from a stray
+`setPosition` - is clamped into `MIN..MAX` before it is sent. Set them to the range the arm really moves
+through, not the servo's full 270°.
 
 **Did my change take?** Press **INIT** and read the Driver Station: there is a **Config** line showing
 `M0`, `M1`, `S0`, `S1` with their invert and trim. If it does not show what you typed, the Build did not take —
@@ -350,7 +351,7 @@ different address: once you have the Driver Station running (Part C), look under
 Controller / IP address and type that number instead of `192.168.43.1:8080`. Until then, ask whoever looks after
 the school computers — do not start changing the code.
 
-**Build shows red errors.** Almost always a paste that did not go in whole: open each of the six files in
+**Build shows red errors.** Almost always a paste that did not go in whole: open each of the seven files in
 Notepad again, copy everything, paste it over what is in the editor, Build. If the error mentions a file name and
 a class name not matching, the file was made with a typo in its name — delete it, create it again with the exact
 name, paste, Build.

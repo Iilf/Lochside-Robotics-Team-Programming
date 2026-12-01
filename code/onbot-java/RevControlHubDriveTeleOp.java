@@ -52,7 +52,7 @@ public class RevControlHubDriveTeleOp extends LinearOpMode {
             }
             previousX = gamepad1.x;
 
-            double speed = turbo ? RevControlHubHardware.FAST_SPEED : RevControlHubHardware.SLOW_SPEED;
+            double speed = turbo ? RobotSettings.FAST_SPEED : RobotSettings.SLOW_SPEED;
 
             // Cubic input keeps small stick movements gentle; the speed multiplier is the turbo setting.
             double throttle = Math.pow(applyDeadband(-gamepad1.right_stick_y), 3) * speed;
@@ -79,10 +79,10 @@ public class RevControlHubDriveTeleOp extends LinearOpMode {
             double upDown = applyDeadband(-gamepad1.left_stick_y);
             double leftRight = applyDeadband(gamepad1.left_stick_x);
             if (robot.servo0 != null) {
-                robot.servo0.setPosition(0.5 - upDown * 0.5);
+                robot.setServo0(stickToServo(upDown, RobotSettings.SERVO_0_MIN, RobotSettings.SERVO_0_MAX));
             }
             if (robot.servo1 != null) {
-                robot.servo1.setPosition(0.5 + leftRight * 0.5);
+                robot.setServo1(stickToServo(leftRight, RobotSettings.SERVO_1_MIN, RobotSettings.SERVO_1_MAX));
             }
 
             telemetry.addData("Battery", "%.1f V", robot.getBatteryVoltage());
@@ -104,8 +104,17 @@ public class RevControlHubDriveTeleOp extends LinearOpMode {
         return turbo ? "TURBO" : "slow - press X for turbo";
     }
 
+    /** Maps a stick (-1..1) onto a servo's allowed range, so full deflection just reaches the limits. */
+    private static double stickToServo(double stick, double min, double max) {
+        double centre = (min + max) / 2.0;
+        double half = (max - min) / 2.0;
+        double clamped = Math.max(-1.0, Math.min(1.0, stick));
+        return centre + clamped * half;
+    }
+
     private static double applyDeadband(double input) {
-        double threshold = RevControlHubHardware.JOYSTICK_DEADBAND;
+        // A deadband of 1.0 would divide by zero; keep it usable.
+        double threshold = Math.min(0.9, Math.max(0.0, RobotSettings.JOYSTICK_DEADBAND));
         if (Math.abs(input) < threshold) {
             return 0.0;
         }
@@ -114,8 +123,8 @@ public class RevControlHubDriveTeleOp extends LinearOpMode {
 
     private static double ramp(double current, double target) {
         double delta = target - current;
-        if (Math.abs(delta) > RevControlHubHardware.MAX_RAMP_RATE) {
-            return current + Math.signum(delta) * RevControlHubHardware.MAX_RAMP_RATE;
+        if (Math.abs(delta) > RobotSettings.MAX_RAMP_RATE) {
+            return current + Math.signum(delta) * RobotSettings.MAX_RAMP_RATE;
         }
         return target;
     }

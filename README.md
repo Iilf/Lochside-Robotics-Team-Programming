@@ -1,6 +1,6 @@
 # Lochside robot code — class drop
 
-Six Java files for a REV Control Hub, plus an optional Android Studio project. **No Android Studio and no
+Seven Java files for a REV Control Hub, plus an optional Android Studio project. **No Android Studio and no
 SDK download are needed for the main route** — the hub has its own code editor (OnBot Java), you paste the
 files in and press Build.
 
@@ -36,11 +36,11 @@ Both scripts need the hardware to match their names — `motor0`, `motor1`, `ser
 | **Hub scripts** | `code/onbot-java/` | us, by hand, in the hub's editor | just the hub |
 | **Framework** | `code/teamcode/` | AI-assisted in an earlier session | Android Studio + the SDK v12.0 project |
 
-The six scripts are one flat folder on purpose: OnBot Java has no packages, so the files live side by side.
+The seven scripts are one flat folder on purpose: OnBot Java has no packages, so the files live side by side.
 The framework has 8 package folders and cannot be used from OnBot Java at all — it needs a real Android
 Studio project, and it is **not** required for anything above.
 
-> **Provenance, so nobody is misled:** the six OnBot Java scripts are our own hand-written test code.
+> **Provenance, so nobody is misled:** the seven OnBot Java scripts are our own hand-written test code.
 > The `code/teamcode/` framework was produced with AI assistance; it has been compiled against the SDK v12.0
 > jars but never run on a real hub.
 
@@ -49,10 +49,11 @@ Studio project, and it is **not** required for anything above.
 **OnBot Java (no install):**
 
 1. Connect to the hub's Wi-Fi, open `192.168.43.1:8080` in a browser, choose **OnBot Java**.
-2. Create six files with exactly these names, and paste the contents of the six files from
+2. Create seven files with exactly these names, and paste the contents of the seven files from
    `code/onbot-java/`:
 
    ```
+   RobotSettings.java
    PoseStorage.java
    RevControlHubHardware.java
    RevControlHubDriveTeleOp.java
@@ -112,7 +113,7 @@ git remote add origin https://github.com/<user>/<repo>.git
 git push -u origin main
 ```
 
-Then send classmates the link to the repo. The release `v1.2` already carries two downloads:
+Then send classmates the link to the repo. The release `v1.4` already carries two downloads:
 `Lochside-Robot-Kit.zip` (all the text, 69 KB) and `REV-Hardware-Client.zip` (the offline copy of REV's program).
 
 </details>

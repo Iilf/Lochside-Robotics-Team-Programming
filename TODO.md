@@ -5,29 +5,32 @@ Each step says what you should see. If it does not say that, stop there rather t
 
 ---
 
-## 1. Check what is in the box
+## 1. Check what is in the box — done ✅
 
-- [ ] Control Hub, 12 V battery and its charger.
-- [ ] Two drive motors (HD Hex, 20:1 gearbox) and their cables.
-- [ ] Servos — **leave their brackets and horns off for now** (step 4 explains why).
-- [ ] Driver Hub or Android phone, and a gamepad.
-- [ ] USB-C **data** cable (a charge-only cable will not do).
+- [x] ~~Control Hub, 12 V battery and its charger.~~
+- [x] ~~Two drive motors (HD Hex) and their cables.~~
+- [x] ~~Driver Hub or Android phone, and a gamepad.~~
+- [x] ~~USB-C data cable.~~
+- [ ] **Servos** — not opened yet, and that is fine: their brackets and horns stay off until step 4. This is the
+      only thing left in this step.
 
-## 2. Fit the motors, not the servos
+## 2. Fit the motors, not the servos — done ✅
 
-- [ ] Fit the six wheels and the two motors: `motor0` drives the three on the left, `motor1` the three on the
-      right (chain, belt or gears — whatever the kit uses). Plug them into the hub's motor ports.
-- [ ] On a six-wheel skid steer, put the **omni wheels at the front and back** and the traction/grip wheels in
-      the middle if you have a choice. The middle wheel carries the weight and drives; the omnis stop the ends
-      from fighting the floor when it turns.
-- [ ] Fit the wheels.
-- [ ] Plug the servo cables into the hub, but do **not** fit the arms/brackets to the servos yet.
+- [x] ~~Fit the six wheels and the two motors: `motor0` drives the three on the left, `motor1` the three on the
+      right, through chain and sprockets. Plugged into the hub's motor ports.~~
+- [x] ~~Fit the wheels.~~
+- [ ] **Plug the servo cables into the hub** — still to do. Do **not** fit the arms or brackets to the servos
+      yet: step 4 works out where "centre" is first.
 
-**You should see:** two wheels and two bare servo shafts.
+**You should see:** a rolling chassis with two motors and six wheels, and two bare servo shafts.
+
+> On a six-wheel skid steer, omni wheels at the **front and back** with traction or grip in the **middle** turn
+> best: the omnis slide instead of dragging, the middle wheel carries the weight and does the pushing. If it is
+> already built the other way round, leave it — just expect turning to scrub more and the battery to dip.
 
 ## 3. Load the software
 
-- [ ] Put the six files from `code/onbot-java/` onto the hub and press **Build** — that is Part A and Part B of
+- [ ] Put the seven files from `code/onbot-java/` onto the hub and press **Build** — that is Part A and Part B of
       [SETUP.md](SETUP.md).
 - [ ] Name the parts on the Driver Station — Part C of [SETUP.md](SETUP.md).
 

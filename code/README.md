@@ -2,7 +2,7 @@
 
 Two independent sets. Pick **one** route — do not mix them in the same project.
 
-**Nothing in `teamcode/` is needed to drive the robot.** The six files in `onbot-java/` are the complete,
+**Nothing in `teamcode/` is needed to drive the robot.** The seven files in `onbot-java/` are the complete,
 working route; `teamcode/` is an optional diagnostic framework that needs Android Studio.
 
 | Folder | Written by | Where it goes |
@@ -72,12 +72,13 @@ client - works in **logical** values, where forward is positive and `0.0`-`1.0` 
 
 ## `onbot-java/` — our own test scripts
 
-Six files, package `org.firstinspires.ftc.teamcode`. Written by hand in the hub's **OnBot Java** editor,
+Seven files, package `org.firstinspires.ftc.teamcode`. Written by hand in the hub's **OnBot Java** editor,
 which keeps everything in one flat folder — so there are no sub-packages here on purpose, and they need
 nothing else from this repo (no Android Studio, no laptop build).
 
 | File | OpMode name | What it does |
 | --- | --- | --- |
+| `RobotSettings.java` | — | **every adjustable number in the project** — directions, servo limits and trim, speeds, distances, angles, wheel size. Edit this file, not the others |
 | `RevControlHubHardware.java` | — | hardware class: motors `motor0`–`motor3`, servos `servo0`/`servo1`, IMU, touch + distance sensor, battery voltage — **plus `MOTOR_x_INVERTED` / `SERVO_x_INVERTED` / `SERVO_x_TRIM_DEGREES` at the top** |
 | `RevControlHubDriveTeleOp.java` | *REV Hub: Drive* | **normal mode** — arcade drive with cubic input and ramping, **X** toggles turbo, self-centring servos; two lines of telemetry |
 | `RevControlHubTestTeleOp.java` | *REV Hub: Debug* | **debug mode** — identical driving, plus config, motor powers, servo positions and heading on screen |
