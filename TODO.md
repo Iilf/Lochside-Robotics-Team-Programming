@@ -23,7 +23,7 @@ Each step says what you should see. If it does not say that, stop there rather t
 
 ## 3. Load the software
 
-- [ ] Put the four files from `code/onbot-java/` onto the hub and press **Build** — that is Part A and Part B of
+- [ ] Put the five files from `code/onbot-java/` onto the hub and press **Build** — that is Part A and Part B of
       [SETUP.md](SETUP.md).
 - [ ] Name the parts on the Driver Station — Part C of [SETUP.md](SETUP.md).
 
@@ -36,7 +36,7 @@ servo in some random position, the arm will be off-centre and the code's "middle
 the end". So the bracket goes on while the servo is holding its middle position.
 
 - [ ] Check the brackets/horns are still off the servo shafts.
-- [ ] Power the robot, choose **REV Hub: Pro Arcade & Servo TeleOp** on the Driver Station and press **INIT** —
+- [ ] Power the robot, choose **REV Hub: Drive** on the Driver Station and press **INIT** —
       **not START**.
 - [ ] Wait a couple of seconds. The OnBot code drives both servos to their centre (position `0.5`) at INIT.
 - [ ] With the servos still holding centre, push the bracket/horn onto the shaft with the mechanism in the middle
@@ -53,7 +53,8 @@ not hard against one end.
 ## 5. Test on blocks
 
 - [ ] Put the robot on blocks so the wheels can spin freely.
-- [ ] Run **REV Hub: Pro Arcade & Servo TeleOp**: INIT, then START, then move the right stick.
+- [ ] Run **REV Hub: Drive**: INIT, then START, then move the right stick. (If something is wrong, run
+      **REV Hub: Debug** instead — same driving, but the screen shows the config, motor powers and heading.)
 - [ ] Check the wheels go the same way and that pushing up rolls the robot forward. If not, Part F of
       [SETUP.md](SETUP.md).
 - [ ] Look at the **Config** line on the Driver Station telemetry: it shows M0, M1, S0, S1 with their invert and

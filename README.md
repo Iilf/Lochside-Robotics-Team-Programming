@@ -1,6 +1,6 @@
 # Lochside robot code — class drop
 
-Four Java files for a REV Control Hub, plus an optional Android Studio project. **No Android Studio and no
+Five Java files for a REV Control Hub, plus an optional Android Studio project. **No Android Studio and no
 SDK download are needed for the main route** — the hub has its own code editor (OnBot Java), you paste the
 files in and press Build.
 
@@ -18,7 +18,8 @@ servo brackets go on, which is **after** the servos have been told to centre, no
 
 | Thing | Can it drive? | What it does |
 | --- | --- | --- |
-| **REV Hub: Pro Arcade & Servo TeleOp** | **Yes** | 2-wheel arcade drive on the right stick, X toggles turbo (50 % / 100 %) with rumble, left stick sweeps two servos, battery + IMU yaw on telemetry |
+| **REV Hub: Drive** | **Yes** | 2-wheel arcade drive on the right stick, X toggles turbo (50 % / 100 %) with rumble, left stick sweeps two servos. Screen: battery and speed only |
+| **REV Hub: Debug** | **Yes** | exactly the same driving, but the screen also shows the config, motor powers, servo positions and compass heading — for when something is wrong |
 | **REV Hub: HD Hex Autonomous Routine** | **Yes, on encoders** | drives 24 in, moves the servos, turns 90° on the IMU, drives 12 in, parks |
 | **BB 0 / BB 1** (optional, Android Studio) | **No** | a diagnostic harness: finds every device, tests it PASS/FAIL/CHECK, drives **one device at a time** |
 
@@ -35,11 +36,11 @@ Both scripts need the hardware to match their names — `motor0`, `motor1`, `ser
 | **Hub scripts** | `code/onbot-java/` | us, by hand, in the hub's editor | just the hub |
 | **Framework** | `code/teamcode/` | AI-assisted in an earlier session | Android Studio + the SDK v12.0 project |
 
-The four scripts are one flat folder on purpose: OnBot Java has no packages, so the files live side by side.
+The five scripts are one flat folder on purpose: OnBot Java has no packages, so the files live side by side.
 The framework has 8 package folders and cannot be used from OnBot Java at all — it needs a real Android
 Studio project, and it is **not** required for anything above.
 
-> **Provenance, so nobody is misled:** the four OnBot Java scripts are our own hand-written test code.
+> **Provenance, so nobody is misled:** the five OnBot Java scripts are our own hand-written test code.
 > The `code/teamcode/` framework was produced with AI assistance; it has been compiled against the SDK v12.0
 > jars but never run on a real hub.
 
@@ -48,17 +49,18 @@ Studio project, and it is **not** required for anything above.
 **OnBot Java (no install):**
 
 1. Connect to the hub's Wi-Fi, open `192.168.43.1:8080` in a browser, choose **OnBot Java**.
-2. Create four files with exactly these names, and paste the contents of the four files from
+2. Create five files with exactly these names, and paste the contents of the five files from
    `code/onbot-java/`:
 
    ```
    PoseStorage.java
    RevControlHubHardware.java
+   RevControlHubDriveTeleOp.java
    RevControlHubTestTeleOp.java
    RevControlHubTestAuto.java
    ```
 
-3. Press **Build**. The two OpModes then appear in the Driver Station list under *Testing* and *Autonomous*.
+3. Press **Build**. The programs then appear in the Driver Station list under *Drive*, *Debug* and *Autonomous*.
 
 Nothing else is needed — no Gradle, no SDK. [SETUP.md](SETUP.md) walks through all of it, step by step,
 including naming the parts and what to do when a wheel spins the wrong way.
@@ -109,7 +111,7 @@ git remote add origin https://github.com/<user>/<repo>.git
 git push -u origin main
 ```
 
-Then send classmates the link to the repo. The release `v1.0` already carries two downloads:
+Then send classmates the link to the repo. The release `v1.1` already carries two downloads:
 `Lochside-Robot-Kit.zip` (all the text, 69 KB) and `REV-Hardware-Client.zip` (the offline copy of REV's program).
 
 </details>

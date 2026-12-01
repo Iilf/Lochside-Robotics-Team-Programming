@@ -12,8 +12,9 @@ write code — you copy and paste ours.**
   gamepad plugs into that device, never into the robot.**
 * **OnBot Java** — a code editor built into the Control Hub. You open it in an ordinary web browser on a laptop.
 * **Build** — a button in OnBot Java. It turns the pasted text into a program the robot can run.
-* **Program** (the manuals say *OpMode*) — one thing the robot knows how to do. Ours are **REV Hub: Pro Arcade &
-  Servo TeleOp** (you drive it) and **REV Hub: HD Hex Autonomous Routine** (it drives itself).
+* **Program** (the manuals say *OpMode*) — one thing the robot knows how to do. Ours are **REV Hub: Drive** (you
+  drive it), **REV Hub: Debug** (the same driving with every number on screen) and
+  **REV Hub: HD Hex Autonomous Routine** (it drives itself).
 * **Robot configuration** — a list kept in the robot of the parts plugged into it, and the names we gave them.
 * **IMU** — a compass and tilt sensor built into the Control Hub. The self-driving routine uses it to turn 90°.
 * **Telemetry** — the words the robot sends back to the Driver Station screen while it runs, like a dashboard.
@@ -31,10 +32,11 @@ write code — you copy and paste ours.**
    school laptop.
 3. **A laptop with a web browser.** Nothing to install. If the laptop refuses to join the robot's Wi-Fi, ask
    whoever looks after the school computers to allow it.
-4. **The four code files.** Download the kit zip
+4. **The five code files.** Download the kit zip
    (<https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/latest/download/Lochside-Robot-Kit.zip>),
-   right-click it, choose **Extract All**, and open the folder `code\onbot-java`. The four files are in there:
-   `RevControlHubHardware.java`, `RevControlHubTestTeleOp.java`, `RevControlHubTestAuto.java`, `PoseStorage.java`.
+   right-click it, choose **Extract All**, and open the folder `code\onbot-java`. The five files are in there:
+   `RevControlHubHardware.java`, `RevControlHubDriveTeleOp.java`, `RevControlHubTestTeleOp.java`,
+   `RevControlHubTestAuto.java`, `PoseStorage.java`.
 
 > **You do not need Android Studio.** That is a large programming program, and it is only for a second, optional
 > set of code we are not using today.
@@ -77,7 +79,7 @@ write code — you copy and paste ours.**
 
 ---
 
-## Part B — paste in the four files
+## Part B — paste in the five files
 
 You do the same four actions once per file: make a new file, give it the exact name, paste in the matching text.
 The names must be letter-for-letter correct, including capitals.
@@ -95,10 +97,10 @@ The names must be letter-for-letter correct, including capitals.
 
    **You should see:** the page fill with text. Do not worry what any of it means.
 
-4. Repeat steps 1–3 for the other three, one at a time: `RevControlHubTestTeleOp.java`, then
-   `RevControlHubTestAuto.java`, then `PoseStorage.java`.
+4. Repeat steps 1–3 for the other four, one at a time: `RevControlHubDriveTeleOp.java`, then
+   `RevControlHubTestTeleOp.java`, then `RevControlHubTestAuto.java`, then `PoseStorage.java`.
 
-   **You should see:** four files in the list on the left, each with text in it.
+   **You should see:** five files in the list on the left, each with text in it.
 
 5. Click **Build** once (wrench icon, top of the editor).
 
@@ -167,11 +169,21 @@ are optional arm parts, and `imu` is the compass inside the hub. The names you s
 
 ## Part D — drive it, with the wheels off the ground
 
+There are two driving programs. **Start with Drive.**
+
+| Program | Use it for | Screen shows |
+| --- | --- | --- |
+| **REV Hub: Drive** | driving | battery and speed mode, nothing else |
+| **REV Hub: Debug** | working out why it is not driving properly | battery, speed, config, motor powers, servo positions, compass heading |
+
+They drive identically — same speeds, same ramp, same direction and trim settings. Only the screen differs, so
+switching to Debug does not change how the robot behaves.
+
 1. Put the robot up on blocks so the wheels can spin without it moving.
 
    **You should see:** the robot sitting still with its wheels in the air.
 
-2. On the Driver Station, open the **TeleOp** list and tap **REV Hub: Pro Arcade & Servo TeleOp**.
+2. On the Driver Station, open the **TeleOp** list (group *Drive*) and tap **REV Hub: Drive**.
 
    **You should see:** that name highlighted as the chosen program.
 
@@ -327,7 +339,7 @@ different address: once you have the Driver Station running (Part C), look under
 Controller / IP address and type that number instead of `192.168.43.1:8080`. Until then, ask whoever looks after
 the school computers — do not start changing the code.
 
-**Build shows red errors.** Almost always a paste that did not go in whole: open each of the four files in
+**Build shows red errors.** Almost always a paste that did not go in whole: open each of the five files in
 Notepad again, copy everything, paste it over what is in the editor, Build. If the error mentions a file name and
 a class name not matching, the file was made with a typo in its name — delete it, create it again with the exact
 name, paste, Build.

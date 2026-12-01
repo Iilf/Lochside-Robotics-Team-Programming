@@ -6,26 +6,13 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 import java.util.Locale;
 
-@TeleOp(name = "REV Hub: Pro Arcade & Servo TeleOp", group = "Testing")
+@TeleOp(name = "REV Hub: Debug", group = "Debug")
 public class RevControlHubTestTeleOp extends LinearOpMode {
 
     RevControlHubHardware robot = new RevControlHubHardware();
 
-    // =====================================================================================
-    // SETTINGS - change one, press BUILD, drive it again.
-    // =====================================================================================
-
-    /** Speed with X pressed (turbo on), 0 to 1. */
-    private static final double FAST_SPEED = 1.0;
-
-    /** Speed normally (turbo off), 0 to 1. 0.5 = half speed, the safe default for a new robot. */
-    private static final double SLOW_SPEED = 0.5;
-
-    /** How quickly the motors ramp up and down each loop. Smaller = gentler. */
-    private static final double MAX_RAMP_RATE = 0.05;
-
-    /** Joystick values below this are ignored (stick drift). */
-    private static final double DEADBAND = 0.05;
+    // Speeds, ramp rate and deadband live in RevControlHubHardware, so Drive mode and Debug mode
+    // always drive the same. Change them there, once.
 
     private double currentMotor0Power = 0.0;
     private double currentMotor1Power = 0.0;
@@ -59,12 +46,12 @@ public class RevControlHubTestTeleOp extends LinearOpMode {
             }
             previousXState = currentXState;
 
-            double speedMultiplier = isTurboMode ? FAST_SPEED : SLOW_SPEED;
+            double speedMultiplier = isTurboMode ? RevControlHubHardware.FAST_SPEED : RevControlHubHardware.SLOW_SPEED;
 
 
             // --- 2. RIGHT JOYSTICK DRIVE (EXPO CURVE + DEADBAND) ---
-            double filteredY = applyDeadband(-gamepad1.right_stick_y, DEADBAND);
-            double filteredX = applyDeadband(gamepad1.right_stick_x, DEADBAND);
+            double filteredY = applyDeadband(-gamepad1.right_stick_y, RevControlHubHardware.JOYSTICK_DEADBAND);
+            double filteredX = applyDeadband(gamepad1.right_stick_x, RevControlHubHardware.JOYSTICK_DEADBAND);
 
             // Cubed inputs for micro-precision at small stick tilts
             double throttle = Math.pow(filteredY, 3) * speedMultiplier;
@@ -80,16 +67,16 @@ public class RevControlHubTestTeleOp extends LinearOpMode {
             }
 
             // Acceleration/deceleration ramping
-            currentMotor0Power = rampPower(currentMotor0Power, targetMotor0Power, MAX_RAMP_RATE);
-            currentMotor1Power = rampPower(currentMotor1Power, targetMotor1Power, MAX_RAMP_RATE);
+            currentMotor0Power = rampPower(currentMotor0Power, targetMotor0Power, RevControlHubHardware.MAX_RAMP_RATE);
+            currentMotor1Power = rampPower(currentMotor1Power, targetMotor1Power, RevControlHubHardware.MAX_RAMP_RATE);
 
             if (robot.motor0 != null) robot.motor0.setPower(currentMotor0Power);
             if (robot.motor1 != null) robot.motor1.setPower(currentMotor1Power);
 
 
             // --- 3. LEFT JOYSTICK SERVOS (SELF-CENTERING) ---
-            double filteredServoY = applyDeadband(gamepad1.left_stick_y, DEADBAND);
-            double filteredServoX = applyDeadband(gamepad1.left_stick_x, DEADBAND);
+            double filteredServoY = applyDeadband(gamepad1.left_stick_y, RevControlHubHardware.JOYSTICK_DEADBAND);
+            double filteredServoX = applyDeadband(gamepad1.left_stick_x, RevControlHubHardware.JOYSTICK_DEADBAND);
 
             double servo0Pos = 0.5 - (filteredServoY * 0.5); // Servo 0 (Y-Axis)
             double servo1Pos = 0.5 + (filteredServoX * 0.5); // Servo 1 (X-Axis)
@@ -102,8 +89,8 @@ public class RevControlHubTestTeleOp extends LinearOpMode {
             telemetry.addData("=== CONFIG ===", "%s", RevControlHubHardware.describeConfig());
             telemetry.addData("=== BATTERY ===", "%.2f V", robot.getBatteryVoltage());
             telemetry.addData("=== MODE ===", "Turbo: %s (Press X)",
-                    isTurboMode ? String.format(Locale.US, "ON [%.0f%%]", FAST_SPEED * 100)
-                            : String.format(Locale.US, "OFF [%.0f%%]", SLOW_SPEED * 100));
+                    isTurboMode ? String.format(Locale.US, "ON [%.0f%%]", RevControlHubHardware.FAST_SPEED * 100)
+                            : String.format(Locale.US, "OFF [%.0f%%]", RevControlHubHardware.SLOW_SPEED * 100));
             telemetry.addData("=== MOTORS ===", "L: %.2f | R: %.2f", currentMotor0Power, currentMotor1Power);
             telemetry.addData("=== SERVOS ===", "S0: %.2f | S1: %.2f", servo0Pos, servo1Pos);
 

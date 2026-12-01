@@ -55,6 +55,20 @@ public class RevControlHubHardware {
     /** Anything bigger than this is almost always a wiring problem, not a trim. */
     public static final double MAX_TRIM_DEGREES = 60.0;
 
+    // ---- driving: shared by both drive programs, so they always feel the same ----
+
+    /** Speed with turbo on (X). 0 to 1. */
+    public static final double FAST_SPEED = 1.0;
+
+    /** Speed with turbo off - the safe default. 0 to 1. */
+    public static final double SLOW_SPEED = 0.5;
+
+    /** How quickly the motors ramp up and down each loop. Smaller = gentler. */
+    public static final double MAX_RAMP_RATE = 0.05;
+
+    /** Joystick values below this are ignored (stick drift). */
+    public static final double JOYSTICK_DEADBAND = 0.05;
+
     public void init(HardwareMap ahwMap) {
         hwMap = ahwMap;
 
