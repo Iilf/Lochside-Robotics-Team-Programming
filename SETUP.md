@@ -1,148 +1,293 @@
-# Setup — from nothing to a driving robot
+# Setting up the robot — for someone who has never written code
 
-**You do not need Android Studio, the FTC SDK, or Gradle for this.** The Control Hub runs its own Java
-editor in a browser (OnBot Java): you paste four files, press Build, and drive.
+This takes you from a box of parts to a robot that drives. You use a web browser, a text editor that lives on
+the robot itself, and an app on a handheld device. **You never install a programming program, and you never
+write code — you copy and paste ours.**
 
-| # | Step | Time |
-| --- | --- | --- |
-| 1 | What you need | — |
-| 2 | Connect to the hub | 5 min |
-| 3 | Paste the four files | 10 min |
-| 4 | Name the devices in the Driver Station config | 5 min |
-| 5 | Build and run the TeleOp | 2 min |
-| 6 | Fix direction and trim, if needed | 5 min |
-| 7 | Try the autonomous routine | 5 min |
+## Words you will hear
 
----
-
-## 1. What you need
-
-* A **REV Control Hub** with a 12 V battery (or a charged one).
-* A **REV Driver Hub** or an Android phone with the FTC **Driver Station** app (v12.0).
-* A gamepad plugged into the Driver Station device — **not** into the hub. Assign it with **START + A**.
-* A laptop on the same Wi-Fi as the hub, for the browser editor.
-* Optionally a **2-wheel chassis** with REV HD Hex motors (20:1) — that is what the drive code assumes.
-
-Downloads: [DOWNLOADS.md](DOWNLOADS.md). The REV Hardware Client is the one to install first if the hub is
-brand new — it updates the hub and installs the USB driver.
-
-## 2. Connect to the hub
-
-1. Power the hub from the battery. Wait for the green light.
-2. On the laptop, join the hub's Wi-Fi (the network is named after the hub, e.g. `REV-XXXX-XX`).
-3. Open **<http://192.168.43.1:8080>** → **OnBot Java**.
-
-If the page does not load, the hub is not on the default address: on the Driver Station look under
-**Settings → Robot Controller** (or the program-and-manage menu) for the IP it shows, and use that instead.
-USB works too (`adb forward tcp:8080 tcp:8080`), but the browser over Wi-Fi is simpler.
-
-## 3. Paste the four files
-
-In OnBot Java, click **+** (new file) and create each of these **exactly**, pasting the matching file from
-`code/onbot-java/`:
-
-| File | What it is |
-| --- | --- |
-| `RevControlHubHardware.java` | hardware class: 4 motor slots, 2 servos, IMU, touch/distance sensor, battery — **and the direction/trim constants** |
-| `RevControlHubTestTeleOp.java` | **REV Hub: Pro Arcade & Servo TeleOp** — the one that drives |
-| `RevControlHubTestAuto.java` | **REV Hub: HD Hex Autonomous Routine** — the fixed sequence |
-| `PoseStorage.java` | carries the heading from Auto to TeleOp |
-
-Names matter: the file name must match the `public class` inside it, and OnBot Java keeps everything in a
-flat folder — that is why there are no sub-folders here.
-
-Press **Build** (the wrench icon). The log at the bottom should end with `BUILD SUCCESSFUL`. Anything red is
-a paste problem — see [step 8](#8-if-it-will-not-build).
-
-## 4. Name the devices
-
-The scripts use **fixed names**. On the Driver Station: **Configure Robot → New → Control Hub Portal →
-Control Hub**, then add and name:
-
-| Name | Type | Needed? |
-| --- | --- | --- |
-| `motor0` | motor (left wheel) | **yes** |
-| `motor1` | motor (right wheel) | **yes** |
-| `servo0` | servo | optional |
-| `servo1` | servo | optional |
-| `motor2`, `motor3` | motors | optional, never driven |
-| `imu` | built-in IMU | for the 90° turn |
-| `touchSensor`, `distanceSensor` | digital / I2C | optional, only read by the hardware class |
-
-Save, then **Activate** the configuration. Miss a required name and the file compiles but the OpMode throws
-when it starts.
-
-## 5. Build and run the TeleOp
-
-1. Driver Station → **TeleOp** → **REV Hub: Pro Arcade & Servo TeleOp** → **INIT**.
-2. **START**, then drive: right stick up/down = throttle, left/right = turn, **X** = turbo on/off (rumble
-   confirms). Left stick sweeps `servo0` and `servo1`.
-3. **STOP** on the Driver Station stops everything.
-
-Put the robot on blocks the first time. The code ramps power (0.05 per loop) and starts in the slow 50 %
-mode, but nothing else protects your fingers.
-
-## 6. If a motor spins the wrong way, or a servo is off centre
-
-Open `RevControlHubHardware.java` in OnBot Java. At the top:
-
-```java
-public static final boolean MOTOR_0_INVERTED = false;   // flip the left wheel
-public static final boolean MOTOR_1_INVERTED = false;   // flip the right wheel
-public static final boolean SERVO_0_INVERTED = false;   // mirror the servo
-public static final double  SERVO_0_TRIM_DEGREES = 0.0;  // 5 = five degrees further round
-```
-
-Change the one you need, press **Build**, run again. `motor1` is already `REVERSE` underneath because the right
-wheel is mounted mirrored — `MOTOR_1_INVERTED = true` undoes that if your chassis is the other way round.
-Trim is in **degrees** of servo travel (the class assumes 270°, the REV Smart Robot Servo default), so 13.5
-degrees = 5 % of the range. It is applied with the servo's own `scaleRange()`, which shifts the whole travel
-instead of just one end; keep it inside ±60°.
-
-## 7. The autonomous routine
-
-**REV Hub: HD Hex Autonomous Routine**, INIT, START. It drives 24 in, moves the servos to 1.0 / 0.0, turns 90°
-right on the IMU, drives 12 in, and returns the servos to centre.
-
-Things it assumes, so you know what to change:
-
-* **The turn is `TURN_DEGREES` at the top of the file** (-90 = 90° clockwise), with a 2° tolerance.
-* **90 mm (3.543") wheels and 20:1 HD Hex motors** — `COUNTS_PER_MOTOR_REV = 560` and `WHEEL_DIAMETER_INCHES`.
-  Different wheel or gearbox = wrong distances.
-* **Encoders working on both motors.** Unplugged encoder cables are the usual reason it creeps.
-* **The hub is mounted logo-up, USB forward.** That is what `RevHubOrientationOnRobot` is told in
-  `RevControlHubHardware.init()`. Mount it differently and the 90° turn will be wrong.
-* It is a **fixed sequence**: no camera, no odometry, no correction. It will do the same thing every time, and
-  it will not know where it is.
-
-## 8. If it will not build
-
-| Symptom | Cause |
-| --- | --- |
-| `class X is public, should be declared in a file named X.java` | the OnBot file name does not match the class name |
-| `cannot find symbol ... IMU` | the hub's Robot Controller app is older than SDK 8.0 — update it with the REV Hardware Client |
-| `error: cannot find symbol: method setPosition` on a servo | a `CRServo` was configured instead of a `Servo` |
-| Builds, but the OpMode crashes on INIT | a device name in [step 4](#4-name-the-devices) is missing or misspelled |
-| Builds, runs, nothing moves | 12 V battery connected? Driver Station shows the battery voltage |
-| Robot drives the wrong way | [step 6](#6-if-a-motor-spins-the-wrong-way-or-a-servo-is-off-centre) |
-
-## 9. Rules and safety
-
-* This is a development build. Nothing here is competition-ready: no field elements, no match strategy.
-* Keep the robot on blocks for the first run of anything, and keep the Driver Station **STOP** within reach.
-* The Driver Station app must stay the official unmodified build.
+* **Control Hub** — the small grey box in the robot. The robot's brain. It has its own Wi-Fi and runs off a 12 V
+  battery.
+* **Driver Station** — an app on a REV Driver Hub or an Android phone. You hold it like a remote control. **The
+  gamepad plugs into that device, never into the robot.**
+* **OnBot Java** — a code editor built into the Control Hub. You open it in an ordinary web browser on a laptop.
+* **Build** — a button in OnBot Java. It turns the pasted text into a program the robot can run.
+* **Program** (the manuals say *OpMode*) — one thing the robot knows how to do. Ours are **REV Hub: Pro Arcade &
+  Servo TeleOp** (you drive it) and **REV Hub: HD Hex Autonomous Routine** (it drives itself).
+* **Robot configuration** — a list kept in the robot of the parts plugged into it, and the names we gave them.
+* **IMU** — a compass and tilt sensor built into the Control Hub. The self-driving routine uses it to turn 90°.
+* **Telemetry** — the words the robot sends back to the Driver Station screen while it runs, like a dashboard.
 
 ---
 
-## Option B: the Android Studio framework
+## Before you start — count off four things
 
-`code/teamcode/` is a separate, optional set — it needs Android Studio (Narwhal 3 Feature Drop or newer) and
-the stock **FTC SDK v12.0** project, because it uses Java packages, which OnBot Java does not support.
+1. **The robot**, with a REV Control Hub and its 12 V battery.
+2. **A REV Driver Hub or an Android phone** with the FTC Driver Station app on it, and a gamepad for it. If this
+   is not set up yet, ask whoever looks after the school computers — the app usually cannot be installed from a
+   school laptop.
+3. **A laptop with a web browser.** Nothing to install. If the laptop refuses to join the robot's Wi-Fi, ask
+   whoever looks after the school computers to allow it.
+4. **The four code files.** Download the kit zip
+   (<https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/latest/download/Lochside-Robot-Kit.zip>),
+   right-click it, choose **Extract All**, and open the folder `code\onbot-java`. The four files are in there:
+   `RevControlHubHardware.java`, `RevControlHubTestTeleOp.java`, `RevControlHubTestAuto.java`, `PoseStorage.java`.
 
-1. Get the SDK: <https://github.com/FIRST-Tech-Challenge/FtcRobotController/releases/tag/v12.0>.
-2. Copy the eight folders from `code/teamcode/` into `<project>/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/`.
-3. Open the project, let Gradle sync, pick the **TeamCode** run configuration, Run with the hub on USB-C.
+> **You do not need Android Studio.** That is a large programming program, and it is only for a second, optional
+> set of code we are not using today.
 
-It gives you **BB 0 - Detect, Verify & Control** (finds every device, tests each one PASS/FAIL/CHECK) and
-**BB 1 - Gamepad Control** (drives one device at a time, and where X / D-pad / BACK set direction and trim on
-the hub). It does **not** drive a drivetrain. Details: [code/README.md](code/README.md).
+---
+
+## Part A — wake up the robot
+
+1. Plug the 12 V battery into the robot and switch the robot on if it has a switch. (Where the plug goes depends
+   on how the robot is built — ask your team lead if you are not sure.)
+
+   **You should see:** a light on the Control Hub come on.
+
+2. Wait about one minute. Do not go on before that.
+
+   **You should see:** the light stays on. If no light comes on after a minute, the battery is flat or the plug is
+   not pushed fully home.
+
+3. On the laptop, click the Wi-Fi icon in the corner of the screen. Look for a network name like `REV-XXXX-XX` —
+   that is the hub's own Wi-Fi. Click it, then Connect.
+
+   **You should see:** the laptop say it is connected to that network. It may warn that there is no internet on
+   it — that is normal and fine: you are talking straight to the robot. If it asks for a password you do not
+   know, ask your team lead; many hubs have none.
+
+4. Open the browser (Chrome or Edge is fine). In the address bar at the top type exactly `192.168.43.1:8080` and
+   press Enter.
+
+   **You should see:** a page with a link or button saying **OnBot Java**. If the browser says "This site can't be
+   reached", wait 30 seconds and try once more — then see *If the browser page will not load* below.
+
+5. Click **OnBot Java**.
+
+   **You should see:** a list of files on one side, a blank editing area, and a row of small icons along the top.
+   That is the editor.
+
+---
+
+## Part B — paste in the four files
+
+You do the same four actions once per file: make a new file, give it the exact name, paste in the matching text.
+The names must be letter-for-letter correct, including capitals.
+
+1. Click the **+** (new file) button in OnBot Java.
+
+   **You should see:** a small box asking for a file name.
+
+2. Type exactly `RevControlHubHardware.java` and accept (OK / Create).
+
+   **You should see:** a new file with that name in the list on the left, and an empty page in the middle.
+
+3. On the laptop, open our file `RevControlHubHardware.java` in Notepad (right-click → Open with → Notepad).
+   Select all (Ctrl+A), copy (Ctrl+C), click into the empty editor page, paste (Ctrl+V).
+
+   **You should see:** the page fill with text. Do not worry what any of it means.
+
+4. Repeat steps 1–3 for the other three, one at a time: `RevControlHubTestTeleOp.java`, then
+   `RevControlHubTestAuto.java`, then `PoseStorage.java`.
+
+   **You should see:** four files in the list on the left, each with text in it.
+
+5. Click **Build** once (wrench icon, top of the editor).
+
+   **You should see:** messages scroll past in a log at the bottom, ending with `BUILD SUCCESSFUL`. If you see red
+   errors instead, do not panic — it is almost always a paste that did not go in whole. See *If Build shows red
+   errors* below.
+
+---
+
+## Part C — tell the robot the names of its parts
+
+The programs look parts up **by name**: `motor0` and `motor1` are the two wheel motors, `servo0` and `servo1`
+are optional arm parts, and `imu` is the compass inside the hub. The names you set here must match exactly.
+
+1. Pick up the Driver Hub or phone and plug the gamepad into **it** (USB cable or small wireless dongle — never
+   into the robot). Switch the gamepad on.
+
+   **You should see:** the Driver Station app on its main screen, showing the robot's Wi-Fi name and, after a few
+   seconds, a battery voltage number.
+
+2. Press **START** and **A** on the gamepad at the same time.
+
+   **You should see:** the app show the gamepad as assigned (usually "Gamepad 1" gets a name or lights up).
+   Nothing on the robot moves.
+
+3. On the Driver Station, open the menu (three lines or three dots) and choose **Configure Robot**.
+
+   **You should see:** a screen for the robot's configuration. The wording of the buttons varies between app
+   versions — the one you want is the one that lets you start a **new** configuration.
+
+4. Choose **New**, then **Control Hub Portal**, then **Control Hub**.
+
+   **You should see:** empty device slots grouped by type — motors, servos, and so on.
+
+5. Tap the first motor slot and name it exactly `motor0`. Then tap the next motor slot and name it `motor1`.
+
+   **You should see:** the two slots read `motor0` and `motor1`.
+
+6. If the robot has servos plugged in, name the first `servo0` and the second `servo1`. If it has none, leave
+   those slots alone — they are optional.
+
+   **You should see:** two named servo slots, or untouched slots.
+
+7. Add the hub's **built-in IMU** from the hub's own list of parts (nothing gets plugged in — it is inside the
+   hub) and name it exactly `imu`.
+
+   **You should see:** an entry called `imu` in the list.
+
+8. Save, then **Activate** the configuration (the app may ask to restart the robot — accept).
+
+   **You should see:** a message that the configuration is active. The names now live inside the robot.
+
+> **Which wheel is which?** The code calls `motor0` the left wheel and `motor1` the right wheel, but which one is
+> physically left depends on how your robot is built. **Nothing breaks if you get it the wrong way round** — you
+> will see it immediately in Part D, and Part F shows the one-word fix.
+
+---
+
+## Part D — drive it, with the wheels off the ground
+
+1. Put the robot up on blocks so the wheels can spin without it moving.
+
+   **You should see:** the robot sitting still with its wheels in the air.
+
+2. On the Driver Station, open the **TeleOp** list and tap **REV Hub: Pro Arcade & Servo TeleOp**.
+
+   **You should see:** that name highlighted as the chosen program.
+
+3. Tap **INIT**.
+
+   **You should see:** the screen say the program is initialized. **The wheels must not move.** If they do, press
+   **STOP** at once and ask for help.
+
+4. Press **START**.
+
+   **You should see:** words appear on the Driver Station screen — battery voltage and a compass heading. The
+   wheels stay still until you move a stick.
+
+5. Push the **right stick** gently up, then let it spring back.
+
+   **You should see:** both wheels spin the same way, then stop when the stick centres. If one wheel spins the
+   opposite way, go to **Part F**.
+
+6. Push the right stick gently left and right.
+
+   **You should see:** the wheels spin opposite ways — that is the robot turning on the spot.
+
+7. Press **X** on the gamepad.
+
+   **You should see:** the gamepad buzz. That is the speed mode toggling: off is half speed (the safe default),
+   on is full speed. Press X again and it buzzes again.
+
+8. If the robot has servos, move the **left stick** around.
+
+   **You should see:** the servos swing and return towards the middle when you let go.
+
+9. Press **STOP** on the Driver Station.
+
+   **You should see:** everything stops. That STOP button is your emergency stop — keep it within reach whenever
+   the robot is powered.
+
+10. Put the robot on the floor in a clear space, press **START**, and push the right stick gently up again.
+
+    **You should see:** the robot roll forward and stop when you centre the stick.
+
+---
+
+## Part E — the robot drives itself
+
+The routine is a fixed list of moves: forward about 24 inches, move the servos, turn 90°, forward 12 inches,
+park. It does not look at anything and does not correct itself — it does the same thing every time.
+
+1. Put the robot on the floor with at least three feet of clear space ahead and to its right.
+
+2. On the Driver Station, open the **Autonomous** list and tap **REV Hub: HD Hex Autonomous Routine**.
+
+3. Tap **INIT**, stand back, then press **START**.
+
+   **You should see:** the robot drive forward about two feet, pause, turn about a quarter circle, drive forward
+   one foot, and stop by itself.
+
+4. Press **STOP** at any time if something looks wrong.
+
+If it turns the wrong way, the number to change is at the top of `RevControlHubTestAuto.java`:
+`TURN_DEGREES = -90.0`. OnBot Java → change it to `90.0` → **Build** → try again. If the distances are badly
+wrong (it crawls, or overshoots), the usual causes are a loose motor cable or wheels that are not the size the
+code assumes — show a team lead rather than guessing numbers.
+
+---
+
+## Part F — if one wheel spins the wrong way
+
+1. In OnBot Java, click `RevControlHubHardware.java` in the file list.
+
+2. Near the top you will find `MOTOR_0_INVERTED = false` and `MOTOR_1_INVERTED = false`. Change the `false` to
+   `true` for the wheel that spins the wrong way — that one word only.
+
+   **You should see:** the line now reads `= true`.
+
+3. Click **Build** again.
+
+   **You should see:** `BUILD SUCCESSFUL` at the bottom.
+
+4. Repeat Part D, steps 3–5.
+
+   **You should see:** both wheels now spin the same way.
+
+The code assumes the right wheel (`motor1`) is mounted the opposite way round to the left one — that is why it is
+already reversed underneath. If **both** wheels look backwards, try flipping only `MOTOR_1_INVERTED` first.
+
+---
+
+## If something goes wrong
+
+**The browser page will not load** (Part A step 4). Make sure the laptop is still on the hub's Wi-Fi; wait 30
+seconds and try the address again. The Driver Station app can show the robot's real address (look under its
+**Settings**, for the Robot Controller or IP address) — type that instead of `192.168.43.1:8080`. If none of that
+matches what is on your screen, ask whoever looks after the school computers.
+
+**Build shows red errors.** Almost always a paste that did not go in whole: open each of the four files in
+Notepad again, copy everything, paste it over what is in the editor, Build. If the error mentions a file name and
+a class name not matching, the file was made with a typo in its name — delete it, create it again with the exact
+name, paste, Build.
+
+**The program starts but the wheels do nothing.** Check the battery is connected and switched on (the Driver
+Station shows the voltage — a healthy 12 V battery reads about 12 to 13). Check the motor cables are pushed fully
+home.
+
+**A servo sits off-centre or moves the wrong way.** Same file, same recipe: `SERVO_0_INVERTED`, `SERVO_1_INVERTED`
+(change `false` to `true`), or `SERVO_0_TRIM_DEGREES`, `SERVO_1_TRIM_DEGREES` (change the number — 5 means five
+degrees further round). Build, try again.
+
+---
+
+## Safety rules — short, but not optional
+
+* The first run of any new program happens with the robot on blocks.
+* Keep the Driver Station **STOP** button within reach whenever the robot is powered.
+* Keep fingers, hair and loose clothing away from wheels and servos.
+* This is practice code: two-wheel arcade driving, a fixed routine, no camera and no game strategy. It is not
+  competition code.
+* Use only the official, unmodified Driver Station app.
+
+---
+
+## Option B — the Android Studio project (you can ignore this)
+
+`code/teamcode/` is a second, optional set of code: a diagnostic framework that finds every device on the robot
+and tests it. It needs **Android Studio** (a big programming program) and the stock FTC SDK v12.0 project,
+because it uses Java packages, which OnBot Java does not support.
+
+1. Get the SDK: <https://github.com/FIRST-Tech-Challenge/FtcRobotController/releases/tag/v12.0>
+2. Copy the eight folders from `code/teamcode/` into
+   `<project>/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/`
+3. Open the project, let it sync, pick the **TeamCode** run configuration, Run with the hub on USB-C.
+
+It gives you **BB 0 - Detect, Verify & Control** (finds every device, tests each one PASS/FAIL/CHECK) and **BB 1 -
+Gamepad Control** (drives one device at a time, and where X / D-pad / BACK set direction and trim on the hub).
+It does **not** drive a robot. Details: [code/README.md](code/README.md).

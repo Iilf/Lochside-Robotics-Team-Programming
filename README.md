@@ -6,6 +6,9 @@ files in and press Build.
 
 **[What it does](#what-it-actually-does)** &nbsp;·&nbsp; **[Set it up](SETUP.md)** &nbsp;·&nbsp; **[Downloads](DOWNLOADS.md)**
 
+Never written code before? **[SETUP.md](SETUP.md)** is written for you: one action per step, a line starting
+*"You should see:"* after each one, and a short glossary of the words on the way.
+
 ---
 
 ## What it actually does
@@ -54,7 +57,8 @@ Studio project, and it is **not** required for anything above.
 
 3. Press **Build**. The two OpModes then appear in the Driver Station list under *Testing* and *Autonomous*.
 
-Nothing else is needed — no Gradle, no SDK, no zip to unpack. [SETUP.md](SETUP.md) has the rest.
+Nothing else is needed — no Gradle, no SDK. [SETUP.md](SETUP.md) walks through all of it, step by step,
+including naming the parts and what to do when a wheel spins the wrong way.
 
 ## What you press
 
