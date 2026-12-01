@@ -5,23 +5,23 @@ Each step says what you should see. If it does not say that, stop there rather t
 
 ---
 
-## 1. Check what is in the box
+~## 1. Check what is in the box~
 
-- [ ] Control Hub, 12 V battery and its charger.
-- [ ] Two drive motors (HD Hex, 20:1 gearbox) and their cables.
-- [ ] Servos — **leave their brackets and horns off for now** (step 4 explains why).
-- [ ] Driver Hub or Android phone, and a gamepad.
-- [ ] USB-C **data** cable (a charge-only cable will not do).
+- [ ] ~Control Hub, 12 V battery and its charger.~
+- [ ] ~Two drive motors (HD Hex, 20:1 gearbox) and their cables.~
+- [ ] ~Servos — **leave their brackets and horns off for now** (step 4 explains why).~
+- [ ] ~Driver Hub or Android phone, and a gamepad.~
+- [ ] ~USB-C **data** cable (a charge-only cable will not do).~
 
 ## 2. Fit the motors, not the servos
 
-- [ ] Fit the six wheels and the two motors: `motor0` drives the three on the left, `motor1` the three on the
-      right (chain, belt or gears — whatever the kit uses). Plug them into the hub's motor ports.
-- [ ] On a six-wheel skid steer, put the **omni wheels at the front and back** and the traction/grip wheels in
+- [ ] ~Fit the six wheels and the two motors: `motor0` drives the three on the left, `motor1` the three on the
+      right (chain, belt or gears — whatever the kit uses). Plug them into the hub's motor ports.~
+- [ ] ~On a six-wheel skid steer, put the **omni wheels at the front and back** and the traction/grip wheels in
       the middle if you have a choice. The middle wheel carries the weight and drives; the omnis stop the ends
-      from fighting the floor when it turns.
-- [ ] Fit the wheels.
-- [ ] Plug the servo cables into the hub, but do **not** fit the arms/brackets to the servos yet.
+      from fighting the floor when it turns.~
+- [ ] ~Fit the wheels.~
+- [ ] **Plug the servo cables into the hub, but do **not** fit the arms/brackets to the servos yet.**
 
 **You should see:** two wheels and two bare servo shafts.
 
