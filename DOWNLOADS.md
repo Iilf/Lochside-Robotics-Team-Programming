@@ -9,6 +9,7 @@ Links checked when this was written. For the main route you need **one** of thes
 | [FTC Robot Controller app](#3-ftc-robot-controller-app-optional) | only if a phone is the robot controller | ~55 MB |
 | [Android Studio](#4-android-studio-optional) | only for the optional framework in `code/teamcode/` | ~1.2 GB |
 | [BiobuzzLink](#5-biobuzzlink-windows-optional) | optional debug console, needs the framework | 6.4 MB |
+| [Everything in one zip](#7-everything-in-one-file) | code + guides + client, if downloads are filtered | 2.9 MB |
 
 ---
 
@@ -27,6 +28,26 @@ Run it with the hub plugged in over USB-C and the 12 V battery connected. Keep t
 Robot Controller app is the usual reason OnBot Java refuses to compile modern code.
 
 The old page `https://www.revrobotics.com/rev-hardware-client/` now returns 404; use the links above.
+
+### On a school laptop
+
+The 778 KB download above is a **stub, not the program**. It downloads the ~355 MB app and deploys it
+(the binary contains `download_uri_to_tmp` and `do_install`). That matters, because a zip only defeats one kind
+of block:
+
+| What the school blocks | Zipping the 778 KB stub | Zipping the installed folder |
+| --- | --- | --- |
+| `.exe` downloads | helps | helps |
+| `rhc2.revrobotics.com` or its CDN | **no** - it downloads again at install time | **yes** - nothing is downloaded |
+| Running unapproved software (AppLocker) | no | no |
+| No administrator rights | no - it elevates to deploy the app *and* the USB driver | partly - the app runs, the **driver** step still needs admin |
+
+So if you need it offline, copy the **installed folder**, not the installer: `C:\Program Files\REV Hardware Client`
+is self-contained and `REV Hardware Client.exe` runs from anywhere. The USB driver inside it
+(`dpinst_amd64.exe`, `wdi-simple.exe`) still needs admin rights to install.
+
+**The cheapest answer for a class:** the client is needed **once per hub**, not once per student. Update every
+hub on one laptop where you have admin rights, then students need nothing but a browser for the code.
 
 ## 2. FTC Driver Station app
 
@@ -53,8 +74,9 @@ hub's own editor. If you only want to drive the robot, skip this.
 
 ## 5. BiobuzzLink (Windows, optional)
 
-**Download:** [BiobuzzLink.exe](client/BiobuzzLink.exe) — 6.4 MB, no installer. Windows may warn because it is
-unsigned: **More info ▸ Run anyway**.
+**Download:** <https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/latest/download/BiobuzzLink.exe>
+(release build) or [BiobuzzLink.exe](client/BiobuzzLink.exe) in this repo — 6.4 MB, no installer. Windows may warn
+because it is unsigned: **More info ▸ Run anyway**.
 
 A debug console that shows every device on the hub with its PASS / FAIL / CHECK result and sliders to drive
 one device at a time. **It only works together with the framework in `code/teamcode/`** (it talks to the HTTP
@@ -67,3 +89,33 @@ server on port 8765 that the BB OpModes start), so it does nothing with the OnBo
 | <https://ftc-docs.firstinspires.org/> | official FTC documentation |
 | <https://ftc-docs.firstinspires.org/en/latest/programming_resources/shared/control_system_intro/The-FTC-Control-System.html> | how Control Hub / Driver Hub / Driver Station fit together |
 | <https://docs.revrobotics.com/rev-hardware-client/> | REV Hardware Client manual |
+
+## 7. Everything in one file
+
+**Download:** <https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/latest/download/Lochside-Robot-Kit.zip>
+— 2.9 MB. The code, this guide, `SETUP.md`, the licence and the Windows client, in one zip.
+
+You can also use GitHub's **Code ▸ Download ZIP** button on the repository page, which needs no release.
+
+## If your school blocks the download
+
+Administrators can block this at four different levels, and a zip only helps with the first one:
+
+| What is blocked | Does a `.zip` help? |
+| --- | --- |
+| **The file type** - the filter refuses `.exe` downloads | **Yes, usually.** `.zip` gets through far more often. That is what the kit zip is for. |
+| **The site** - `github.com`, `objects.githubusercontent.com` or `revrobotics.com` are blocked | **No.** Nothing hosted there will load, however it is packaged. |
+| **Running unsigned programs** - AppLocker, SmartScreen, antivirus policy | **No.** Extracting a zip does not change what the file is, and Windows still marks it as downloaded. |
+| **Installing** - no administrator rights | **No.** The REV Hardware Client installs drivers and needs elevation. |
+
+What actually works, in order:
+
+1. **The main route needs no installer at all.** [SETUP.md](SETUP.md) uses the hub's own browser editor: a browser,
+   the hub's Wi-Fi, done. Nothing to download, nothing to run on the school laptop.
+2. **The kit zip** - if only `.exe` downloads are filtered, this usually gets through.
+3. **The REV Hardware Client is needed once per hub**, not once per student, and it needs admin rights: run it on a
+   teacher's laptop, or at home before the lesson.
+4. **Ask IT to allow-list** `github.com`, `raw.githubusercontent.com` and `revrobotics.com`, mentioning that these are
+   the official FIRST/REV tools. That fixes it permanently, for the whole class.
+
+The Driver Station app is not something students install - a REV Driver Hub ships with it already.
