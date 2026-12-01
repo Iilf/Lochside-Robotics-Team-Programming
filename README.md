@@ -1,4 +1,4 @@
-# Lochside robot code — class drop
+# Lochside robot code
 
 Seven Java files for a REV Control Hub, plus an optional Android Studio project. **No Android Studio and no
 SDK download are needed for the main route** — the hub has its own code editor (OnBot Java), you paste the
@@ -33,14 +33,14 @@ Both scripts need the hardware to match their names — `motor0`, `motor1`, `ser
 
 | Set | Where | Written by | Needs |
 | --- | --- | --- | --- |
-| **Hub scripts** | `code/onbot-java/` | us, by hand, in the hub's editor | just the hub |
+| **Hub scripts** | `code/onbot-java/` | me, by hand, in the hub's editor | just the hub |
 | **Framework** | `code/teamcode/` | AI-assisted in an earlier session | Android Studio + the SDK v12.0 project |
 
 The seven scripts are one flat folder on purpose: OnBot Java has no packages, so the files live side by side.
 The framework has 8 package folders and cannot be used from OnBot Java at all — it needs a real Android
 Studio project, and it is **not** required for anything above.
 
-> **Provenance, so nobody is misled:** the seven OnBot Java scripts are our own hand-written test code.
+> **Provenance, so nobody is misled:** the seven OnBot Java scripts are my own hand-written test code.
 > The `code/teamcode/` framework was produced with AI assistance; it has been compiled against the SDK v12.0
 > jars but never run on a real hub.
 

@@ -2,7 +2,7 @@
 
 This takes you from a box of parts to a robot that drives. You use a web browser, a text editor that lives on
 the robot itself, and an app on a handheld device. **You never install a programming program, and you never
-write code — you copy and paste ours.**
+write code — you copy and paste mine.**
 
 ## Words you will hear
 
@@ -15,7 +15,7 @@ write code — you copy and paste ours.**
 * **Program** (the manuals say *OpMode*) — one thing the robot knows how to do. Ours are **REV Hub: Drive** (you
   drive it), **REV Hub: Debug** (the same driving with every number on screen) and
   **REV Hub: HD Hex Autonomous Routine** (it drives itself).
-* **Robot configuration** — a list kept in the robot of the parts plugged into it, and the names we gave them.
+* **Robot configuration** — a list kept in the robot of the parts plugged into it, and the names you gave them.
 * **IMU** — a compass and tilt sensor built into the Control Hub. The self-driving routine uses it to turn 90°.
 * **Telemetry** — the words the robot sends back to the Driver Station screen while it runs, like a dashboard.
 
@@ -39,7 +39,7 @@ write code — you copy and paste ours.**
    `RevControlHubTestAuto.java`, `RevControlHubCalibrate.java`, `PoseStorage.java`, `RobotSettings.java`.
 
 > **You do not need Android Studio.** That is a large programming program, and it is only for a second, optional
-> set of code we are not using today.
+> set of code this guide does not use.
 
 ---
 
@@ -92,7 +92,7 @@ The names must be letter-for-letter correct, including capitals.
 
    **You should see:** a new file with that name in the list on the left, and an empty page in the middle.
 
-3. On the laptop, open our file `RevControlHubHardware.java` in Notepad (right-click → Open with → Notepad).
+3. On the laptop, open my file `RevControlHubHardware.java` in Notepad (right-click → Open with → Notepad).
    Select all (Ctrl+A), copy (Ctrl+C), click into the empty editor page, paste (Ctrl+V).
 
    **You should see:** the page fill with text. Do not worry what any of it means.

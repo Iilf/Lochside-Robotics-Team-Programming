@@ -7,7 +7,7 @@ working route; `teamcode/` is an optional diagnostic framework that needs Androi
 
 | Folder | Written by | Where it goes |
 | --- | --- | --- |
-| `onbot-java/` | **us, by hand**, in the Control Hub's own editor | the hub, nothing else — see [below](#onbot-java--our-own-test-scripts) |
+| `onbot-java/` | **me, by hand**, in the Control Hub's own editor | the hub, nothing else — see [below](#onbot-java--my-own-test-scripts) |
 | `teamcode/` | AI-assisted framework (compiled, never run on a hub) | `<project>/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/` |
 
 ## `teamcode/` — the framework (Android Studio)
@@ -70,7 +70,7 @@ The two things that differ on every robot. Three layers, highest priority first:
 `DetectedDevices` applies them, and only there: everything above it - OpModes, verification, telemetry, the
 client - works in **logical** values, where forward is positive and `0.0`-`1.0` is the travel of a servo.
 
-## `onbot-java/` — our own test scripts
+## `onbot-java/` — my own test scripts
 
 Seven files, package `org.firstinspires.ftc.teamcode`. Written by hand in the hub's **OnBot Java** editor,
 which keeps everything in one flat folder — so there are no sub-packages here on purpose, and they need

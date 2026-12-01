@@ -82,7 +82,7 @@ packaged so it can be used where the downloader cannot — no admin rights to in
 
 Two honest notes:
 
-* This is **REV Robotics' software, not ours.** It is here only so a class can use it offline. The official
+* This is **REV Robotics' software, not mine.** It is here only so a class can use it offline. The official
   download is in [section 1](#1-rev-hardware-client), and if REV publishes a newer version, that one wins.
 * The **USB driver** inside it (`dpinst_amd64.exe`, `wdi-simple.exe`) still needs administrator rights to install.
   If the hub never shows up as a device, that is the step that failed.
