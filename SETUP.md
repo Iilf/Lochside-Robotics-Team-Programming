@@ -20,6 +20,9 @@ write code — you copy and paste ours.**
 
 ---
 
+> Are you building the robot too, not just the code? Do **[TODO.md](TODO.md)** first: it is the physical order,
+> and it explains why the servo brackets are fitted *after* the servos have been told to centre.
+
 ## Before you start — count off four things
 
 1. **The robot**, with a REV Control Hub and its 12 V battery.

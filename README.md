@@ -4,10 +4,13 @@ Four Java files for a REV Control Hub, plus an optional Android Studio project. 
 SDK download are needed for the main route** — the hub has its own code editor (OnBot Java), you paste the
 files in and press Build.
 
-**[What it does](#what-it-actually-does)** &nbsp;·&nbsp; **[Set it up](SETUP.md)** &nbsp;·&nbsp; **[Downloads](DOWNLOADS.md)**
+**[What it does](#what-it-actually-does)** &nbsp;·&nbsp; **[Build it](TODO.md)** &nbsp;·&nbsp; **[Set it up](SETUP.md)** &nbsp;·&nbsp; **[Downloads](DOWNLOADS.md)**
 
 Never written code before? **[SETUP.md](SETUP.md)** is written for you: one action per step, a line starting
 *"You should see:"* after each one, and a short glossary of the words on the way.
+
+Building the robot as well as the code? **[TODO.md](TODO.md)** is the order to do it in — including when the
+servo brackets go on, which is **after** the servos have been told to centre, not before.
 
 ---
 

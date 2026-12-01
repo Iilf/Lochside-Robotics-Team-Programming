@@ -78,6 +78,8 @@ hub's own editor. If you only want to drive the robot, skip this.
 (release build) or [BiobuzzLink.exe](client/BiobuzzLink.exe) in this repo — 6.4 MB, no installer. Windows may warn
 because it is unsigned: **More info ▸ Run anyway**.
 
+It opens with a six-step "How to use this" panel, so nobody has to read a manual first.
+
 A debug console that shows every device on the hub with its PASS / FAIL / CHECK result and sliders to drive
 one device at a time. **It only works together with the framework in `code/teamcode/`** (it talks to the HTTP
 server on port 8765 that the BB OpModes start), so it does nothing with the OnBot Java scripts.
