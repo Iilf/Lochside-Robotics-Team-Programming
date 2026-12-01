@@ -1,6 +1,6 @@
 # Lochside robot code — class drop
 
-Five Java files for a REV Control Hub, plus an optional Android Studio project. **No Android Studio and no
+Six Java files for a REV Control Hub, plus an optional Android Studio project. **No Android Studio and no
 SDK download are needed for the main route** — the hub has its own code editor (OnBot Java), you paste the
 files in and press Build.
 
@@ -36,11 +36,11 @@ Both scripts need the hardware to match their names — `motor0`, `motor1`, `ser
 | **Hub scripts** | `code/onbot-java/` | us, by hand, in the hub's editor | just the hub |
 | **Framework** | `code/teamcode/` | AI-assisted in an earlier session | Android Studio + the SDK v12.0 project |
 
-The five scripts are one flat folder on purpose: OnBot Java has no packages, so the files live side by side.
+The six scripts are one flat folder on purpose: OnBot Java has no packages, so the files live side by side.
 The framework has 8 package folders and cannot be used from OnBot Java at all — it needs a real Android
 Studio project, and it is **not** required for anything above.
 
-> **Provenance, so nobody is misled:** the five OnBot Java scripts are our own hand-written test code.
+> **Provenance, so nobody is misled:** the six OnBot Java scripts are our own hand-written test code.
 > The `code/teamcode/` framework was produced with AI assistance; it has been compiled against the SDK v12.0
 > jars but never run on a real hub.
 
@@ -49,7 +49,7 @@ Studio project, and it is **not** required for anything above.
 **OnBot Java (no install):**
 
 1. Connect to the hub's Wi-Fi, open `192.168.43.1:8080` in a browser, choose **OnBot Java**.
-2. Create five files with exactly these names, and paste the contents of the five files from
+2. Create six files with exactly these names, and paste the contents of the six files from
    `code/onbot-java/`:
 
    ```
@@ -58,6 +58,7 @@ Studio project, and it is **not** required for anything above.
    RevControlHubDriveTeleOp.java
    RevControlHubTestTeleOp.java
    RevControlHubTestAuto.java
+   RevControlHubCalibrate.java
    ```
 
 3. Press **Build**. The programs then appear in the Driver Station list under *Drive*, *Debug* and *Autonomous*.

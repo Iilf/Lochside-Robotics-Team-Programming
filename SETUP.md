@@ -32,11 +32,11 @@ write code — you copy and paste ours.**
    school laptop.
 3. **A laptop with a web browser.** Nothing to install. If the laptop refuses to join the robot's Wi-Fi, ask
    whoever looks after the school computers to allow it.
-4. **The five code files.** Download the kit zip
+4. **The six code files.** Download the kit zip
    (<https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/latest/download/Lochside-Robot-Kit.zip>),
-   right-click it, choose **Extract All**, and open the folder `code\onbot-java`. The five files are in there:
+   right-click it, choose **Extract All**, and open the folder `code\onbot-java`. The six files are in there:
    `RevControlHubHardware.java`, `RevControlHubDriveTeleOp.java`, `RevControlHubTestTeleOp.java`,
-   `RevControlHubTestAuto.java`, `PoseStorage.java`.
+   `RevControlHubTestAuto.java`, `RevControlHubCalibrate.java`, `PoseStorage.java`.
 
 > **You do not need Android Studio.** That is a large programming program, and it is only for a second, optional
 > set of code we are not using today.
@@ -79,7 +79,7 @@ write code — you copy and paste ours.**
 
 ---
 
-## Part B — paste in the five files
+## Part B — paste in the six files
 
 You do the same four actions once per file: make a new file, give it the exact name, paste in the matching text.
 The names must be letter-for-letter correct, including capitals.
@@ -97,10 +97,11 @@ The names must be letter-for-letter correct, including capitals.
 
    **You should see:** the page fill with text. Do not worry what any of it means.
 
-4. Repeat steps 1–3 for the other four, one at a time: `RevControlHubDriveTeleOp.java`, then
-   `RevControlHubTestTeleOp.java`, then `RevControlHubTestAuto.java`, then `PoseStorage.java`.
+4. Repeat steps 1–3 for the other five, one at a time: `RevControlHubDriveTeleOp.java`, then
+   `RevControlHubTestTeleOp.java`, then `RevControlHubTestAuto.java`, then `RevControlHubCalibrate.java`, then
+   `PoseStorage.java`.
 
-   **You should see:** five files in the list on the left, each with text in it.
+   **You should see:** six files in the list on the left, each with text in it.
 
 5. Click **Build** once (wrench icon, top of the editor).
 
@@ -231,6 +232,14 @@ switching to Debug does not change how the robot behaves.
 The routine is a fixed list of moves: forward about 24 inches, move the servos, turn 90°, forward 12 inches,
 park. It does not look at anything and does not correct itself — it does the same thing every time.
 
+> **Do this first, once: `REV Hub: Calibrate`.** The routine converts wheel turns into inches, which is only
+> right if the motor turns the wheel one-to-one. Yours drives the wheels through **chain and gears**, so the
+> real number is different and every distance would be wrong by that ratio.
+>
+> Put the robot on the floor, mark where it starts, run *Calibrate*, press START. It drives slowly for 1000
+> encoder counts and stops. Measure how far it went in inches, divide 1000 by that number, and put the answer in
+> `MEASURED_COUNTS_PER_INCH` at the top of `RevControlHubTestAuto.java`. Build, and the distances are real.
+
 1. Put the robot on the floor with at least three feet of clear space ahead and to its right.
 
 2. On the Driver Station, open the **Autonomous** list and tap **REV Hub: HD Hex Autonomous Routine**.
@@ -292,6 +301,7 @@ There is no settings screen. **All the numbers are in one block at the top of ea
 | --- | --- |
 | turns the wrong way in the routine | `TURN_DEGREES`: flip the sign, `-90` ↔ `90` |
 | turns for ages, or stops short | `TURN_TOLERANCE_DEGREES` (4° is realistic with six wheels scrubbing), `TURN_POWER`, `TURN_MIN_POWER`, `TURN_TIMEOUT_MS` |
+| drives the wrong distance *everywhere* | `MEASURED_COUNTS_PER_INCH` — run *REV Hub: Calibrate* and measure, rather than trusting the wheel size |
 | drives too far or not far enough | `DRIVE_1_INCHES`, `DRIVE_2_INCHES` — but if it is off by the same *proportion* every time, it is the wheel size: `WHEEL_DIAMETER_INCHES` and `COUNTS_PER_MOTOR_REV` |
 | is too fast or too violent | `DRIVE_POWER`, `TURN_POWER` (0 to 1) |
 | feels wrong in turbo | `FAST_SPEED`, `SLOW_SPEED` in the TeleOp |
@@ -340,7 +350,7 @@ different address: once you have the Driver Station running (Part C), look under
 Controller / IP address and type that number instead of `192.168.43.1:8080`. Until then, ask whoever looks after
 the school computers — do not start changing the code.
 
-**Build shows red errors.** Almost always a paste that did not go in whole: open each of the five files in
+**Build shows red errors.** Almost always a paste that did not go in whole: open each of the six files in
 Notepad again, copy everything, paste it over what is in the editor, Build. If the error mentions a file name and
 a class name not matching, the file was made with a typo in its name — delete it, create it again with the exact
 name, paste, Build.

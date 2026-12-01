@@ -17,6 +17,9 @@ Each step says what you should see. If it does not say that, stop there rather t
 
 - [ ] Fit the six wheels and the two motors: `motor0` drives the three on the left, `motor1` the three on the
       right (chain, belt or gears — whatever the kit uses). Plug them into the hub's motor ports.
+- [ ] On a six-wheel skid steer, put the **omni wheels at the front and back** and the traction/grip wheels in
+      the middle if you have a choice. The middle wheel carries the weight and drives; the omnis stop the ends
+      from fighting the floor when it turns.
 - [ ] Fit the wheels.
 - [ ] Plug the servo cables into the hub, but do **not** fit the arms/brackets to the servos yet.
 
@@ -24,7 +27,7 @@ Each step says what you should see. If it does not say that, stop there rather t
 
 ## 3. Load the software
 
-- [ ] Put the five files from `code/onbot-java/` onto the hub and press **Build** — that is Part A and Part B of
+- [ ] Put the six files from `code/onbot-java/` onto the hub and press **Build** — that is Part A and Part B of
       [SETUP.md](SETUP.md).
 - [ ] Name the parts on the Driver Station — Part C of [SETUP.md](SETUP.md).
 
@@ -69,6 +72,8 @@ not hard against one end.
 
 - [ ] Clear three feet of floor.
 - [ ] Drive forward, turn both ways, stop.
+- [ ] Run **REV Hub: Calibrate** once: measure how far it drove, then set `MEASURED_COUNTS_PER_INCH` (Part E of
+      [SETUP.md](SETUP.md) explains the arithmetic).
 - [ ] Run **REV Hub: HD Hex Autonomous Routine** once.
 
 **You should see:** the robot drive about two feet, turn about a quarter circle, drive about a foot, and stop.

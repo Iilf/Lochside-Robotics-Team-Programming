@@ -54,7 +54,18 @@ public class RevControlHubTestAuto extends LinearOpMode {
     /** Wheel diameter in inches: 90 mm = 3.5433, 96 mm = 3.7795. */
     private static final double WHEEL_DIAMETER_INCHES = 3.5433;
 
-    private static final double COUNTS_PER_INCH = COUNTS_PER_MOTOR_REV / (WHEEL_DIAMETER_INCHES * Math.PI);
+    /**
+     * Measured counts per inch of travel, if you have measured it with "REV Hub: Calibrate".
+     * Leave it at 0 to work it out from the wheel size above instead.
+     *
+     * This matters because the motors drive the wheels through chain / gears: the number below is only
+     * correct for a one-to-one drive. Measure it once and put the number here.
+     */
+    private static final double MEASURED_COUNTS_PER_INCH = 0.0;
+
+    private static final double COUNTS_PER_INCH = MEASURED_COUNTS_PER_INCH > 0.0
+            ? MEASURED_COUNTS_PER_INCH
+            : COUNTS_PER_MOTOR_REV / (WHEEL_DIAMETER_INCHES * Math.PI);
 
     @Override
     public void runOpMode() {

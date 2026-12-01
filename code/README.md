@@ -2,7 +2,7 @@
 
 Two independent sets. Pick **one** route — do not mix them in the same project.
 
-**Nothing in `teamcode/` is needed to drive the robot.** The five files in `onbot-java/` are the complete,
+**Nothing in `teamcode/` is needed to drive the robot.** The six files in `onbot-java/` are the complete,
 working route; `teamcode/` is an optional diagnostic framework that needs Android Studio.
 
 | Folder | Written by | Where it goes |
@@ -72,7 +72,7 @@ client - works in **logical** values, where forward is positive and `0.0`-`1.0` 
 
 ## `onbot-java/` — our own test scripts
 
-Five files, package `org.firstinspires.ftc.teamcode`. Written by hand in the hub's **OnBot Java** editor,
+Six files, package `org.firstinspires.ftc.teamcode`. Written by hand in the hub's **OnBot Java** editor,
 which keeps everything in one flat folder — so there are no sub-packages here on purpose, and they need
 nothing else from this repo (no Android Studio, no laptop build).
 
@@ -82,6 +82,7 @@ nothing else from this repo (no Android Studio, no laptop build).
 | `RevControlHubDriveTeleOp.java` | *REV Hub: Drive* | **normal mode** — arcade drive with cubic input and ramping, **X** toggles turbo, self-centring servos; two lines of telemetry |
 | `RevControlHubTestTeleOp.java` | *REV Hub: Debug* | **debug mode** — identical driving, plus config, motor powers, servo positions and heading on screen |
 | `RevControlHubTestAuto.java` | *REV Hub: HD Hex Autonomous Routine* | drive 24 in on encoders → move servos → turn 90° on the IMU → drive 12 in → park |
+| `RevControlHubCalibrate.java` | *REV Hub: Calibrate* | **setup helper** — drives 1000 encoder counts and shows the number, so you can measure counts-per-inch once and put it in the routine |
 | `PoseStorage.java` | — | carries the final heading from Auto to TeleOp |
 
 These expect **named** devices (`motor0`, `motor1`, `servo0`, …) in the Driver Station configuration. They are a
