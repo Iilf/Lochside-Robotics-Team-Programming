@@ -22,11 +22,6 @@ Each step says what you should see. If it does not say that, stop there rather t
 - [ ] **Plug the servo cables into the hub** — still to do. Do **not** fit the arms or brackets to the servos
       yet: step 4 works out where "centre" is first.
 
-**You should see:** a rolling chassis with two motors and six wheels, and two bare servo shafts.
-
-> On a six-wheel skid steer, omni wheels at the **front and back** with traction or grip in the **middle** turn
-> best: the omnis slide instead of dragging, the middle wheel carries the weight and does the pushing. If it is
-> already built the other way round, leave it — just expect turning to scrub more and the battery to dip.
 
 ## 3. Load the software
 
