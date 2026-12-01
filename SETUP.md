@@ -99,6 +99,9 @@ The names must be letter-for-letter correct, including capitals.
    errors instead, do not panic — it is almost always a paste that did not go in whole. See *If Build shows red
    errors* below.
 
+> Building here does **not** test the robot. It only checks that the pasted text is complete, so it is normal —
+> and expected — that the robot's parts are not named yet. The names only matter when you press **INIT** in Part D.
+
 ---
 
 ## Part C — tell the robot the names of its parts
@@ -129,6 +132,9 @@ are optional arm parts, and `imu` is the compass inside the hub. The names you s
 5. Tap the first motor slot and name it exactly `motor0`. Then tap the next motor slot and name it `motor1`.
 
    **You should see:** the two slots read `motor0` and `motor1`.
+
+   **Which socket the cable is in does not matter.** The program finds a motor by the name you give it here, not
+   by the port number — `motor0` simply means "whichever motor I called `motor0`".
 
 6. If the robot has servos plugged in, name the first `servo0` and the second `servo1`. If it has none, leave
    those slots alone — they are optional.
@@ -239,17 +245,20 @@ code assumes — show a team lead rather than guessing numbers.
 
    **You should see:** both wheels now spin the same way.
 
-The code assumes the right wheel (`motor1`) is mounted the opposite way round to the left one — that is why it is
-already reversed underneath. If **both** wheels look backwards, try flipping only `MOTOR_1_INVERTED` first.
+If **both** wheels spin the wrong way (the robot drives backwards when you push the stick up), set **both** flags
+to `true`, Build, and check again. If the robot then turns the opposite way to the stick, stop guessing: the two
+motor cables are most likely in each other's ports, and the fix is to swap the two names in the robot
+configuration (Part C) — a two-minute job for your team lead, not a code change.
 
 ---
 
 ## If something goes wrong
 
-**The browser page will not load** (Part A step 4). Make sure the laptop is still on the hub's Wi-Fi; wait 30
-seconds and try the address again. The Driver Station app can show the robot's real address (look under its
-**Settings**, for the Robot Controller or IP address) — type that instead of `192.168.43.1:8080`. If none of that
-matches what is on your screen, ask whoever looks after the school computers.
+**The browser page will not load** (Part A step 4). First check the laptop is still on the hub's Wi-Fi and try the
+address once more after 30 seconds — that fixes it most of the time. If it still will not load, the hub may use a
+different address: once you have the Driver Station running (Part C), look under its **Settings** for the Robot
+Controller / IP address and type that number instead of `192.168.43.1:8080`. Until then, ask whoever looks after
+the school computers — do not start changing the code.
 
 **Build shows red errors.** Almost always a paste that did not go in whole: open each of the four files in
 Notepad again, copy everything, paste it over what is in the editor, Build. If the error mentions a file name and
