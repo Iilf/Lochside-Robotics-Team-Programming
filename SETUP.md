@@ -54,8 +54,12 @@ write code — you copy and paste ours.**
    that is the hub's own Wi-Fi. Click it, then Connect.
 
    **You should see:** the laptop say it is connected to that network. It may warn that there is no internet on
-   it — that is normal and fine: you are talking straight to the robot. If it asks for a password you do not
-   know, ask your team lead; many hubs have none.
+   it — that is normal and fine: you are talking straight to the robot.
+
+   **If it asks for a password:** a Control Hub straight out of the box uses **`password`** — all lower case,
+   that exact word. If that is refused, somebody has changed it: ask your team lead, who can set it back or read
+   the new one from the hub's own *Manage* page. (Changing it means every laptop and Driver Station has to
+   reconnect, so teams usually leave it alone.)
 
 4. Open the browser (Chrome or Edge is fine). In the address bar at the top type exactly `192.168.43.1:8080` and
    press Enter.
