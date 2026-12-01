@@ -26,8 +26,15 @@ public class RevControlHubDriveTeleOp extends LinearOpMode {
 
     private double motor0Power = 0.0;
     private double motor1Power = 0.0;
+    private double sent0 = Double.NaN;
+    private double sent1 = Double.NaN;
     private boolean turbo = false;
     private boolean previousX = false;
+
+    // Cached values, so the loop does not read the battery or rebuild strings fifty times a second.
+    private double batteryVolts = 0.0;
+    private long lastBatteryMs = 0L;
+    private long lastTelemetryMs = 0L;
 
     @Override
     public void runOpMode() {
@@ -68,11 +75,16 @@ public class RevControlHubDriveTeleOp extends LinearOpMode {
 
             motor0Power = ramp(motor0Power, targetLeft);
             motor1Power = ramp(motor1Power, targetRight);
-            if (robot.motor0 != null) {
+
+            // Only re-command a motor when the number actually changed: a held stick used to send the same
+            // power to the hub fifty times a second.
+            if (robot.motor0 != null && changed(motor0Power, sent0)) {
                 robot.motor0.setPower(motor0Power);
+                sent0 = motor0Power;
             }
-            if (robot.motor1 != null) {
+            if (robot.motor1 != null && changed(motor1Power, sent1)) {
                 robot.motor1.setPower(motor1Power);
+                sent1 = motor1Power;
             }
 
             // Servos follow the left stick and return to centre when it is released.
@@ -85,9 +97,17 @@ public class RevControlHubDriveTeleOp extends LinearOpMode {
                 robot.setServo1(stickToServo(leftRight, RobotSettings.SERVO_1_MIN, RobotSettings.SERVO_1_MAX));
             }
 
-            telemetry.addData("Battery", "%.1f V", robot.getBatteryVoltage());
-            telemetry.addData("Speed", "%s", speedText());
-            telemetry.update();
+            long now = System.currentTimeMillis();
+            if (now - lastBatteryMs >= RobotSettings.BATTERY_READ_INTERVAL_MS) {
+                batteryVolts = robot.getBatteryVoltage();
+                lastBatteryMs = now;
+            }
+            if (now - lastTelemetryMs >= RobotSettings.TELEMETRY_INTERVAL_MS) {
+                telemetry.addData("Battery", "%.1f V", batteryVolts);
+                telemetry.addData("Speed", "%s", speedText());
+                telemetry.update();
+                lastTelemetryMs = now;
+            }
             sleep(20);
         }
 
@@ -102,6 +122,11 @@ public class RevControlHubDriveTeleOp extends LinearOpMode {
 
     private String speedText() {
         return turbo ? "TURBO" : "slow - press X for turbo";
+    }
+
+    /** True when a power value is worth sending again (or has never been sent). */
+    private static boolean changed(double value, double lastSent) {
+        return Double.isNaN(lastSent) || Math.abs(value - lastSent) >= RobotSettings.MOTOR_WRITE_EPSILON;
     }
 
     /** Maps a stick (-1..1) onto a servo's allowed range, so full deflection just reaches the limits. */

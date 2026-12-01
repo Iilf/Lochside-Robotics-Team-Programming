@@ -72,6 +72,15 @@ public final class RobotSettings {
     /** Joystick values below this are ignored (stick drift). */
     public static final double JOYSTICK_DEADBAND = 0.05;
 
+    /** How often the Driver Station screen is redrawn, in milliseconds. 100 = ten times a second. */
+    public static final int TELEMETRY_INTERVAL_MS = 100;
+
+    /** How often the battery voltage is actually read, in milliseconds. It does not change fast. */
+    public static final int BATTERY_READ_INTERVAL_MS = 250;
+
+    /** A motor is only re-commanded when its power changes by at least this much. */
+    public static final double MOTOR_WRITE_EPSILON = 0.001;
+
     // =====================================================================================
     // AUTONOMOUS ROUTINE
     // =====================================================================================

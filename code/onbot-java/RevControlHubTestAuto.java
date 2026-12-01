@@ -95,17 +95,24 @@ public class RevControlHubTestAuto extends LinearOpMode {
         sleep(100);
 
         long started = System.currentTimeMillis();
+        long lastPrint = 0L;
         while (opModeIsActive() && robot.motor0.isBusy() && robot.motor1.isBusy()) {
-            if (System.currentTimeMillis() - started > RobotSettings.DRIVE_TIMEOUT_MS) {
+            long now = System.currentTimeMillis();
+            if (now - started > RobotSettings.DRIVE_TIMEOUT_MS) {
                 telemetry.addData("Driving", "gave up after %.0f s - a wheel is blocked or slipping",
                         RobotSettings.DRIVE_TIMEOUT_MS / 1000.0);
                 telemetry.update();
                 break;
             }
-            telemetry.addData("Driving", "Target: %.1f in (%d ticks)", inches, moveTicks);
-            telemetry.addData("Motor 0 Ticks", "%d / %d", robot.motor0.getCurrentPosition(), targetLeft);
-            telemetry.addData("Motor 1 Ticks", "%d / %d", robot.motor1.getCurrentPosition(), targetRight);
-            telemetry.update();
+            // This loop used to run flat out: thousands of telemetry updates a second. Ten a second is plenty.
+            if (now - lastPrint >= RobotSettings.TELEMETRY_INTERVAL_MS) {
+                lastPrint = now;
+                telemetry.addData("Driving", "Target: %.1f in (%d ticks)", inches, moveTicks);
+                telemetry.addData("Motor 0 Ticks", "%d / %d", robot.motor0.getCurrentPosition(), targetLeft);
+                telemetry.addData("Motor 1 Ticks", "%d / %d", robot.motor1.getCurrentPosition(), targetRight);
+                telemetry.update();
+            }
+            sleep(20);
         }
 
         robot.motor0.setPower(0);
@@ -122,8 +129,10 @@ public class RevControlHubTestAuto extends LinearOpMode {
 
         double error = targetHeading;
         long started = System.currentTimeMillis();
+        long lastPrint = 0L;
         while (opModeIsActive() && Math.abs(error) > RobotSettings.TURN_TOLERANCE_DEGREES) {
-            if (System.currentTimeMillis() - started > RobotSettings.TURN_TIMEOUT_MS) {
+            long now = System.currentTimeMillis();
+            if (now - started > RobotSettings.TURN_TIMEOUT_MS) {
                 telemetry.addData("Turning", "gave up %.0f deg short after %.0f s", error,
                         RobotSettings.TURN_TIMEOUT_MS / 1000.0);
                 telemetry.update();
@@ -138,8 +147,12 @@ public class RevControlHubTestAuto extends LinearOpMode {
             if (robot.motor0 != null) robot.motor0.setPower(-turnPower);
             if (robot.motor1 != null) robot.motor1.setPower(turnPower);
 
-            telemetry.addData("Turning", "Target: %.1f° | Current: %.1f°", targetHeading, currentYaw);
-            telemetry.update();
+            if (now - lastPrint >= RobotSettings.TELEMETRY_INTERVAL_MS) {
+                lastPrint = now;
+                telemetry.addData("Turning", "Target: %.1f° | Current: %.1f°", targetHeading, currentYaw);
+                telemetry.update();
+            }
+            sleep(20);
         }
 
         if (robot.motor0 != null) robot.motor0.setPower(0);
