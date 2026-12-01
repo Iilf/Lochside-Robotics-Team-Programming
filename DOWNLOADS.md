@@ -74,7 +74,7 @@ hub's own editor. If you only want to drive the robot, skip this.
 
 ## 5. REV Hardware Client, offline copy
 
-**Download:** <https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/latest/download/REV-Hardware-Client.zip>
+**Download:** <https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/download/rev-hardware-client/REV-Hardware-Client.zip>
 — 168 MB. This is the **whole program in a folder**, not an installer: unzip it anywhere (a USB stick is fine) and
 run `REV Hardware Client.exe` from inside. It is the same app the 778 KB downloader in section 1 installs,
 packaged so it can be used where the downloader cannot — no admin rights to install, no internet to fetch the
@@ -88,6 +88,9 @@ Two honest notes:
   If the hub never shows up as a device, that is the step that failed.
 
 Windows may warn that the folder came from another computer: **More info ▸ Run anyway**.
+
+It has its own package release (`rev-hardware-client`) rather than riding along with every code release: one
+168 MB download, and the code releases stay small.
 
 ## 6. Documentation
 
@@ -103,6 +106,16 @@ Windows may warn that the folder came from another computer: **More info ▸ Run
 — 69 KB. The code, this guide, `SETUP.md`, `TODO.md` and the licence, in one zip. (No software: it is all text.)
 
 You can also use GitHub's **Code ▸ Download ZIP** button on the repository page, which needs no release.
+
+## 8. Experimental build (faster)
+
+A **pre-release** with the five speed numbers turned up sits next to the normal one:
+<https://github.com/Iilf/Lochside-Robotics-Team-Programming/releases/tag/experimental-fast>
+
+Slower to list, harder to stop: it accelerates faster, drives harder and turns with more authority. On a 6×6
+that means more current, and a battery that sags under load browns out the hub — which looks like the robot
+freezing, not like a speed problem. **Blocks first, then a clear floor, and watch the battery voltage.** It is not
+for competition and it is not the first thing to run on a new robot.
 
 ## If your school blocks the download
 
